@@ -35,3 +35,5 @@ const {pipeline}=require('../src/content');
 test('content pipeline',()=>{assert.ok(pipeline('ai').includes('approval'));});
 const biz=require('../src/business');
 test('business approval first',()=>{assert.ok(biz.socialPlan().indexOf('approval')<biz.socialPlan().indexOf('post'));assert.ok(biz.ecommercePlan().includes('approval'));});
+const {Audit}=require('../src/audit');
+test('audit',()=>{const a=new Audit();a.add('merge','x');assert.equal(a.log.length,1);});
