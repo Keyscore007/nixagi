@@ -45,3 +45,5 @@ const scout=require('../src/scout');
 test('scout S-tier only',()=>{const r=scout.rank([{free:true,card:false,tools:true,context:200000,evalScore:90},{free:true,card:true,tools:true,context:200000,evalScore:99}]);assert.equal(r.length,1);});
 const {Failures}=require('../src/failures');
 test('failures lesson',()=>{const f=new Failures();f.log('x','timeout');assert.ok(f.lessons()[0].includes('timeout'));});
+const db=require('../src/db');
+test('db queues without keys',async()=>{const r=await db.insert('lessons',{x:1},{});assert.equal(r.queued,true);});
