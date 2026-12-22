@@ -6,7 +6,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
       - name: Safety lock check
         run: bash scripts/check-locks.sh
       - name: Tests
-        run: echo "tests placeholder - Sprint 1"
+        run: npm test
+      - name: Rust tests
+        run: cargo test --manifest-path core/Cargo.toml
