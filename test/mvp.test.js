@@ -72,3 +72,4 @@ test('batch3',()=>{for(const m of ['drawing','singing','editing','music']){asser
 test('batch4 self add',()=>{for(const m of ['selfadd','skillcreator','toolcreator','promptopt']){assert.ok(require('../src/'+m).plan().includes('sandbox'));}});
 test('batch5 news suggest',()=>{for(const m of ['news','suggest','updates','wishlist']){assert.ok(require('../src/'+m).plan().includes('approval'));}});
 test('batch6',()=>{for(const m of ['health','status','metrics','backup']){assert.equal(require('../src/'+m).check().ok,true);}});
+test('batch7',()=>{for(const m of ['scheduler','queue','cache','logger']){assert.ok(require('../src/'+m).plan().includes('run'));}});
