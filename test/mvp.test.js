@@ -86,3 +86,4 @@ test('fast finish',()=>{for(const m of ['freewilllive','supawire','launchcheck']
 test('selfedit',()=>{for(const m of ['selfedit','mergeguard','activity']){assert.ok(require('../src/'+m).plan().includes('merge'));}});
 test('big loop',async()=>{const r=await require('../src/bigloop').run('x',async()=>'p',async()=>{},async()=>true);assert.equal(r.merged,true);});
 test('final',()=>{for(const m of ['uiwire','deploycheck','finalqa']){assert.ok(require('../src/'+m).plan().includes('verify'));}});
+test('stack',()=>{const {Stack}=require('../src/stack');const s=new Stack();s.push(1);s.push(2);assert.equal(s.peek(),2);assert.equal(s.pop(),2);});
