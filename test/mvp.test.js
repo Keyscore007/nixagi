@@ -67,3 +67,4 @@ test('safety locks',()=>{assert.equal(safety.allowed('coding'),true);assert.equa
 const research=require('../src/research');
 test('research sandbox',()=>{assert.equal(research.experiment('limits').sandbox,true);});
 test('batch pipelines approval',()=>{for(const m of ['voice','social','ecommerce','animation']){assert.ok(require('../src/'+m).plan('x').includes('approval'));}});
+test('batch2',()=>{for(const m of ['games','practice','curriculum','report']){assert.ok(require('../src/'+m).plan().includes('sandbox'));}});
