@@ -31,3 +31,5 @@ const ov=require('../src/overseer');
 test('overseer',()=>{assert.equal(ov.check({tests:true}).ok,true);assert.equal(ov.check({}).ok,false);});
 const {teamFor}=require('../src/teams');
 test('teams',()=>{assert.ok(teamFor('make reel').includes('content'));assert.deepEqual(teamFor('fix bug'),['nixagi-main']);});
+const {pipeline}=require('../src/content');
+test('content pipeline',()=>{assert.ok(pipeline('ai').includes('approval'));});
