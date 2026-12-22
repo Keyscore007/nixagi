@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nixagi — Brains &amp; APIs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#09090B',
+        'primary-container': '#E4E4E7',
+        'on-primary-container': '#09090B',
+        'ultra': '#EF4444',
+        'on-ultra': '#09090B',
+        'ultra-container': '#B91C1C',
+        'on-ultra-container': '#FFFFFF',
+        'ultra-surface': '#160708',
+        'on-ultra-surface': '#FECACA',
+        'secondary': '#D4D4D8',
+        'on-secondary': '#09090B',
+        'secondary-container': '#27272D',
+        'on-secondary-container': '#FAFAFA',
+        'error': '#EF4444',
+        'on-error': '#09090B',
+        'error-container': '#991B1B',
+        'on-error-container': '#FEE2E2',
+        'warning': '#FBBF24',
+        'on-warning': '#241600',
+        'success': '#FFFFFF',
+        'on-success': '#09090B',
+        'background': '#09090B',
+        'on-background': '#FAFAFA',
+        'surface': '#09090B',
+        'surface-dim': '#09090B',
+        'surface-bright': '#32323A',
+        'surface-container-lowest': '#050506',
+        'surface-container-low': '#111114',
+        'surface-container': '#16161A',
+        'surface-container-high': '#1F1F24',
+        'surface-container-highest': '#27272D',
+        'on-surface': '#FAFAFA',
+        'surface-variant': '#27272D',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#71717A',
+        'outline-variant': '#27272D',
+        'inverse-surface': '#FAFAFA',
+        'inverse-on-surface': '#09090B',
+        'inverse-primary': '#09090B',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(220%); }
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      Measuring { opacity: 0.45; transform: scale(1.35); }
+    }
+    .anim-enter { animation: fadeSlideUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .anim-delay-1 { animation-delay: 50ms; }
+    .anim-delay-2 { animation-delay: 100ms; }
+    .anim-delay-3 { animation-delay: 150ms; }
+    .anim-delay-4 { animation-delay: 200ms; }
+    .status-pulse { animation: statusPulse 1.8s ease-in-out infinite; }
+
+    .shimmer-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: Measuring;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shimmerSweep 2.4s ease-in-out infinite;
+    }
+
+    .panel-interactive {
+      position: relative;
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease, box-shadow 240ms ease;
+    }
+    .panel-interactive:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 10px 28px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    .nav-pill-anim {
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+    }
+    .nav-pill-anim:hover { transform: translateY(-1px); }
+    .nav-pill-anim::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent Measuring, rgba(255, 255, 255, 0.16) Measuring, transparent Measuring);
+      transform: translateX(-120%);
+      transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .nav-pill-anim:hover::after { transform: translateX(120%); }
+
+    .specular-panel { box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-enter, .shimmer-bar::after, .status-pulse { animation: none !important; }
+    }
+  </style>
+</head>
+<body id="app-body" class="bg-surface text-on-surface font-body min-h-[1024px] antialiased relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
+  <canvas id="vfx-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <div id="app-shell" class="relative z-10 min-h-[1024px] flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Command Bar (Rounded Capsule Header) -->
+    <div class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-gutter-lg pt-gutter-md">
+      <header id="top-bar" class="rounded-lg xl:rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-xs specular-panel shadow-[0_8px_28px_rgba(0,0,0,0.6)]">
+        <div class="flex flex-wrap xl:flex-nowrap items-center justify-between gap-gutter-sm">
+
+          <!-- Left: Brand + Rounded Menu Pills -->
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span id="brand-mark" class="inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_16px_rgba(153,27,27,0.55)] transition-transform duration-state-change hover:scale-105">
+                <video src="../../uploads/1655315604-1655315604-red-skull-glitch-h-aada7e.mp4" autoplay loop muted playsinline class="w-full h-full object-cover" aria-label="NIX AGI skull emblem"></video>
+              </span>
+              <div class="flex flex-col leading-tight">
+                <span class="font-title text-title-md font-extrabold tracking-wider text-ultra drop-shadow-[0_0_10px_rgba(153,27,27,0.85)] whitespace-nowrap" data-design-text-token="title-md">NIX AGI</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Founder: Knaitiq Singh</span>
+              </div>
+            </div>
+
+            <nav aria-label="Primary sections" class="hidden md:flex items-center gap-1 min-w-0">
+              <a href="../main-agi-chat-overview/MainAgiChatOverview.html" class="nav-pill-anim whitespace-nowrap px-gutter-sm py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Command</a>
+              <a href="../free-will-approvals/FreeWillApprovals.html" class="nav-pill-anim whitespace-nowrap px-gutter-sm py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Free Will &amp; Approvals</a>
+              <a href="../evals-loop/EvalsLoop.html" class="nav-pill-anim whitespace-nowrap px-gutter-sm py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Evals &amp; Loop</a>
+              <a href="../brains-apis/BrainsApis.html" id="nav-active" class="nav-pill-anim whitespace-nowrap px-gutter-sm py-1.5 rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Brains &amp; APIs</a>
+            </nav>
+          </div>
+
+          <!-- Right: Mode Toggle + Claude-Level + Kill Switch -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm ml-auto shrink-0">
+            <div class="flex items-center rounded-full bg-surface-container-low border border-outline-variant p-0.5 shrink-0" role="group" aria-label="Execution mode">
+              <button id="mode-standard-btn" type="button" onclick="setUltraMode(false)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">1 Brain</button>
+              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · 3 Brains</button>
+            </div>
+
+            <div id="claude-bar" class="flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full bg-surface-container-low border border-outline-variant specular-panel shrink-0">
+              <div class="flex flex-col leading-tight">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Claude-Level</span>
+                  <span id="claude-status" class="font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Measuring</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs mt-0.5">
+                  <div class="relative w-16 h-1.5 rounded-full bg-surface-container-highest overflow-hidden shimmer-bar">
+                    <div id="claude-progress-fill" class="h-full w-3/12 rounded-full bg-primary transition-colors duration-state-change"></div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">3/20</span>
+                </div>
+              </div>
+            </div>
+
+            <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" onclick="triggerKillSwitch()" class="whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-lowest text-ultra font-label text-label-lg border border-ultra-container shadow-[0_0_16px_rgba(153,27,27,0.55)] hover:bg-ultra-surface hover:border-ultra transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ultra">
+              <span class="material-symbols-outlined text-title-md text-ultra" aria-hidden="true">power_settings_new</span>
+              <span data-design-text-token="label-lg">Kill Switch</span>
+            </button>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top KPI Strip -->
+      <section aria-label="Brain &amp; API Telemetry" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="kpi-card specular-panel anim-enter anim-delay-1 h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Cloud Keys</h2>
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">LIVE PASS</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">10 Keys</p>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Zero weak downgrade</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="kpi-card specular-panel anim-enter anim-delay-2 h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Primary Brain</h2>
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">550B</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">Nemotron</p>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">OpenRouter Ultra</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="kpi-card specular-panel anim-enter anim-delay-3 h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Internal Agents</h2>
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">SILENT</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">18</p>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Routed via KRONOS</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="kpi-card specular-panel anim-enter anim-delay-4 h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Data Plane</h2>
+            <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">WIRING</span>
+          </header>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">Mumbai</p>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Supabase ap-south-1</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2-Column Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 8 Cols: S-Tier Brain Pool & API Keys -->
+        <section aria-label="S-Tier Cloud Brains" class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="specular-panel rounded-lg bg-surface-container-low/90 border border-outline-variant overflow-hidden">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-surface-container border-b border-outline-variant">
+              <div>
+                <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">S-Tier Brain Router &amp; APIs</h1>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">10 high-capability keys · Gemini demoted · Ultra Code ensembles Coder + Reviewer + Tester</p>
+              </div>
+              <button type="button" onclick="pingAllBrains()" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change">Ping All Keys</button>
+            </header>
+
+            <div id="brain-rows" class="divide-y divide-outline-variant">
+              <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="status-pulse w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">OpenRouter · Nemotron 3 Ultra 550B</p>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Role: Primary Orchestrator · Key #01</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="ping-ms font-mono text-mono-sm text-on-surface-variant tabular-nums">184 ms</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-mono text-mono-sm">MAIN · PASS</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Groq · NVIDIA NIM</p>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Role: Ultra Code Coder + Fast Inference · Keys #02–#03</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="ping-ms font-mono text-mono-sm text-on-surface-variant tabular-nums">72 ms</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">READY</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GLM · Mistral</p>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Role: Ultra Code Reviewer · Keys #04–#05</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="ping-ms font-mono text-mono-sm text-on-surface-variant tabular-nums">146 ms</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">READY</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">SambaNova · Cohere</p>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Role: Ultra Code Tester + Embeddings · Keys #06–#07</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="ping-ms font-mono text-mono-sm text-on-surface-variant tabular-nums">119 ms</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">READY</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HuggingFace · Cloudflare Workers AI</p>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Role: Edge Overflow &amp; Skill Retrieval · Keys #08–#10</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="ping-ms font-mono text-mono-sm text-on-surface-variant tabular-nums">94 ms</span>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">READY</span>
+                </div>
+              </div>
+
+              <div class="px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-container-lowest/70">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Gemini</p>
+                    <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Excluded from primary &amp; Ultra Code routing</span>
+                  </div>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-warning">DEMOTED</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right 4 Cols: 18 Internal Sub-Agents & Routing Policy -->
+        <aside aria-label="Internal Agents &amp; Policy" class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <section class="panel-interactive specular-panel p-gutter-md rounded-lg bg-surface-container-low/92 border border-outline-variant flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">18 Internal Agents</h2>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">KRONOS ONLY</span>
+            </header>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface">Coder (4)</div>
+              <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface">Reviewer (3)</div>
+              <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface">Tester (3)</div>
+              <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface">Planner (3)</div>
+              <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface">Memory (3)</div>
+              <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface">Auditor (2)</div>
+            </div>
+          </section>
+
+          <section class="panel-interactive specular-panel p-gutter-md rounded-lg bg-surface-container-low/92 border border-outline-variant flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No Weak Downgrade</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              If an endpoint hits rate limits, KRONOS fails over strictly across S-tier peers—never silently dropping to a weaker model.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let isUltra = false;
+
+    (function initVFX() {
+      const canvas = document.getElementById('vfx-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const mouse = { x: -9999, y: -9999, nx: 0, ny: 0 };
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stars = [], nodes = [], meteors = [];
+      let tick = 0;
+
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX; mouse.y = e.clientY;
+        if (w > 0 && h > 0) { mouse.nx = (e.clientX / w - 0.5) * 2; mouse.ny = (e.clientY / h - 0.5) * 2; }
+      });
+      resize();
+
+      for (let i = 0; i < 520; i++) {
+        const depth = Math.random(), isSuper = Math.random() < 0.045, isBright = isSuper || Math.random() < 0.16;
+        stars.push({
+          x: Math.random() * w, y: Math.random() * h, depth,
+          r: isSuper ? (Math.random() * 0.9 + 1.8) : (isBright ? (Math.random() * 0.9 + 1.0) : (Math.random() * 0.85 + 0.35)),
+          baseAlpha: isSuper ? 0.92 : (isBright ? (Math.random() * 0.32 + 0.6) : (Math.random() * 0.45 + 0.2)),
+          twinkleSpeed: Math.random() * 0.04 + 0.012, twinklePhase: Math.random() * Math.PI * 2,
+          driftX: (Math.random() - 0.5) * 0.07 * (0.3 + depth), driftY: (Math.random() * 0.055 + 0.01) * (0.3 + depth),
+          isBright, isSuper, tint: Math.random() < 0.22 ? 'crimson' : 'white'
+        });
+      }
+      for (let i = 0; i < 220; i++) {
+        const t = Math.random(), spread = (Math.random() + Math.random() - 1) * 0.18;
+        stars.push({
+          x: ((t * w + spread * w * 0.45) + w) % w, y: (((1 - t) * h + spread * h * 0.45) + h) % h,
+          depth: Math.random() * 0.35, r: Math.random() * 0.75 + 0.25, baseAlpha: Math.random() * 0.38 + 0.16,
+          twinkleSpeed: Math.random() * 0.025 + 0.008, twinklePhase: Math.random() * Math.PI * 2,
+          driftX: 0.018, driftY: -0.012, isBright: false, isSuper: false, tint: Math.random() < 0.3 ? 'crimson' : 'white'
+        });
+      }
+      for (let i = 0; i < 38; i++) {
+        nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.38, vy: (Math.random() - 0.5) * 0.38, r: Math.random() * 1.3 + 0.7 });
+      }
+      function spawnMeteor() {
+        const fromTop = Math.random() < 0.65, speed = Math.random() * 9 + 11, angle = Math.random() * 0.32 + 0.38;
+        meteors.push({ x: fromTop ? Math.random() * w * 0.9 : -40, y: fromTop ? -40 : Math.random() * h * 0.5, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, len: Math.random() * 110 + 80, life: 1, decay: Math.random() * 0.012 + 0.011 });
+      }
+      if (!prefersReduced) { spawnMeteor(); setTimeout(spawnMeteor, 650); }
+
+      function frame() {
+        tick++;
+        ctx.clearRect(0, 0, w, h);
+        const rgb = isUltra ? '239, 68, 68' : '255, 255, 255';
+        const g1 = ctx.createRadialGradient(w * 0.2, h * 0.25, 0, w * 0.2, h * 0.25, Math.max(w, h) * 0.48);
+        g1.addColorStop(0, isUltra ? 'rgba(185, 28, 28, 0.18)' : 'rgba(255, 255, 255, 0.06)');
+        g1.addColorStop(1, 'rgba(9, 9, 11, 0)');
+        ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          if (!prefersReduced) { s.x = (s.x + s.driftX + w) % w; s.y = (s.y + s.driftY + h) % h; }
+          const px = s.x - mouse.nx * (6 + s.depth * 20), py = s.y - mouse.ny * (6 + s.depth * 20);
+          const alpha = Math.min(1, s.baseAlpha * (prefersReduced ? 1 : (0.62 + 0.38 * Math.sin(tick * s.twinkleSpeed + s.twinklePhase))));
+          const starRgb = (isUltra && s.tint === 'crimson') ? '239, 68, 68' : (s.tint === 'crimson' && !isUltra ? '248, 113, 113' : '255, 255, 255');
+          ctx.fillStyle = `rgba(${starRgb}, ${alpha})`;
+          ctx.beginPath(); ctx.arc(px, py, s.r, 0, Math.PI * 2); ctx.fill();
+          if (s.isBright && alpha > 0.42) {
+            const flare = s.r * (s.isSuper ? 4.4 : 3.2);
+            ctx.strokeStyle = `rgba(${starRgb}, ${alpha * 0.65})`; ctx.lineWidth = s.isSuper ? 1 : 0.8;
+            ctx.beginPath(); ctx.moveTo(px - flare, py); ctx.lineTo(px + flare, py); ctx.moveTo(px, py - flare); ctx.lineTo(px, py + flare); ctx.stroke();
+          }
+        }
+        if (!prefersReduced && Math.random() < 0.022 && meteors.length < 4) spawnMeteor();
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i]; m.x += m.vx; m.y += m.vy; m.life -= m.decay;
+          if (m.life <= 0 || m.x > w + 140 || m.y > h + 140) { meteors.splice(i, 1); continue; }
+          const mag = Math.hypot(m.vx, m.vy) || 1, tx = m.x - (m.vx / mag) * m.len, ty = m.y - (m.vy / mag) * m.len;
+          const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${m.life})`);
+          grad.addColorStop(0.28, isUltra ? `rgba(239, 68, 68, ${m.life * 0.9})` : `rgba(228, 228, 231, ${m.life * 0.7})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.strokeStyle = grad; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          if (!prefersReduced) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > w) a.vx *= -1; if (a.y < 0 || a.y > h) a.vy *= -1; }
+          ctx.fillStyle = `rgba(${rgb}, ${isUltra ? 0.55 : 0.35})`;
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 140) { ctx.strokeStyle = `rgba(${rgb}, ${(1 - dist / 140) * (isUltra ? 0.22 : 0.12)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          }
+        }
+        if (!prefersReduced) requestAnimationFrame(frame);
+      }
+      if (prefersReduced) frame(); else requestAnimationFrame(frame);
+    })();
+
+    function pingAllBrains() {
+      document.querySelectorAll('.ping-ms').forEach(el => {
+        const ms = Math.floor(Math.random() * 115) + 65;
+        el.textContent = `${ms} ms`;
+      });
+    }
+
+    function setUltraMode(enableUltra) {
+      isUltra = enableUltra;
+      const shell = document.getElementById('app-shell');
+      const topBar = document.getElementById('top-bar');
+      const navActive = document.getElementById('nav-active');
+      const stdBtn = document.getElementById('mode-standard-btn');
+      const ultraBtn = document.getElementById('mode-ultra-btn');
+      const progressFill = document.getElementById('claude-progress-fill');
+      const kpiCards = document.querySelectorAll('.kpi-card');
+      if (isUltra) {
+        shell.classList.replace('bg-surface/20', 'bg-ultra-surface/20');
+        topBar.classList.replace('border-outline-variant', 'border-ultra');
+        navActive.classList.remove('bg-primary', 'text-on-primary'); navActive.classList.add('bg-ultra', 'text-on-ultra');
+        stdBtn.classList.remove('bg-primary', 'text-on-primary'); stdBtn.classList.add('text-on-surface-variant');
+        ultraBtn.classList.remove('text-on-surface-variant'); ultraBtn.classList.add('bg-ultra', 'text-on-ultra');
+        progressFill.classList.replace('bg-primary', 'bg-ultra');
+        kpiCards.forEach(c => c.classList.replace('border-outline-variant', 'border-ultra-container'));
+      } else {
+        shell.classList.replace('bg-ultra-surface/20', 'bg-surface/20');
+        topBar.classList.replace('border-ultra', 'border-outline-variant');
+        navActive.classList.remove('bg-ultra', 'text-on-ultra'); navActive.classList.add('bg-primary', 'text-on-primary');
+        ultraBtn.classList.remove('bg-ultra', 'text-on-ultra'); ultraBtn.classList.add('text-on-surface-variant');
+        stdBtn.classList.remove('text-on-surface-variant'); stdBtn.classList.add('bg-primary', 'text-on-primary');
+        progressFill.classList.replace('bg-ultra', 'bg-primary');
+        kpiCards.forEach(c => c.classList.replace('border-ultra-container', 'border-outline-variant'));
+      }
+    }
+
+    function triggerKillSwitch() {
+      const status = document.getElementById('claude-status');
+      status.textContent = 'HALTED';
+      status.classList.add('text-error');
+    }
+  </script>
+
+
+</body></html>
