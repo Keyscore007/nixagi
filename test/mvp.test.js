@@ -39,3 +39,5 @@ const {Audit}=require('../src/audit');
 test('audit',()=>{const a=new Audit();a.add('merge','x');assert.equal(a.log.length,1);});
 const {Archive}=require('../src/archive');
 test('archive best',()=>{const a=new Archive();a.save('v1',50);a.save('v2',80);assert.equal(a.best().v,'v2');});
+const ks=require('../src/killswitch');
+test('kill switch',()=>{ks.stop();assert.throws(()=>ks.guard(()=>1));ks.resume();assert.equal(ks.guard(()=>2),2);});
