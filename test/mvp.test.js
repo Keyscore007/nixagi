@@ -33,3 +33,5 @@ const {teamFor}=require('../src/teams');
 test('teams',()=>{assert.ok(teamFor('make reel').includes('content'));assert.deepEqual(teamFor('fix bug'),['nixagi-main']);});
 const {pipeline}=require('../src/content');
 test('content pipeline',()=>{assert.ok(pipeline('ai').includes('approval'));});
+const biz=require('../src/business');
+test('business approval first',()=>{assert.ok(biz.socialPlan().indexOf('approval')<biz.socialPlan().indexOf('post'));assert.ok(biz.ecommercePlan().includes('approval'));});
