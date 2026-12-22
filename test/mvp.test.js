@@ -13,3 +13,6 @@ test('loop fixes then reviews',async()=>{let tries=0;
   const r=await runTask({task:'t',plan:async()=>'p',edit:async()=>'e',
    test:async()=>({pass:++tries>1}),review:async()=>({approved:true})});
   assert.equal(r.status,'done');assert.equal(r.state.attempts,1);});
+test('all agents registered',async()=>{const {AGENTS}=await import('../src/agents.js');assert.ok(AGENTS.length>=18);assert.ok(AGENTS.find(a=>a.id==='freewill'));});
+const {TASKS,score,levelPct}=require('../src/evals');
+test('evals 20 + level',()=>{assert.equal(TASKS.length,20);assert.equal(score([{pass:1},{pass:0}]).pct,50);assert.ok(levelPct(45)===50);});
