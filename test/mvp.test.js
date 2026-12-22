@@ -89,3 +89,5 @@ test('final',()=>{for(const m of ['uiwire','deploycheck','finalqa']){assert.ok(r
 test('stack',()=>{const {Stack}=require('../src/stack');const s=new Stack();s.push(1);s.push(2);assert.equal(s.peek(),2);assert.equal(s.pop(),2);});
 test('taskqueue retry',async()=>{const {AsyncTaskQueue}=require('../src/taskqueue');const q=new AsyncTaskQueue({concurrency:2,retry:2,timeout:100});let a=0;const r=await q.add(async()=>{a++;if(a<3)throw new Error('x');return 'ok'});assert.equal(r,'ok');});
 test('binarysearch',()=>{const {binarySearch}=require('../src/binarysearch');assert.equal(binarySearch([1,3,5,7],7),3);assert.equal(binarySearch([2,4],5),-1);});
+test('sort',()=>{const {mergeSort,quickSort}=require('../src/sort');assert.deepEqual(mergeSort([5,2,8,1]),[1,2,5,8]);assert.deepEqual(quickSort([3,-1,3,0]),[-1,0,3,3]);});
+test('evalbatch',()=>{const e=require('../src/evalbatch');assert.equal(e.isPalindrome('racecar'),true);assert.equal(e.factorial(5),120);assert.equal(e.fibonacci(10),55);assert.deepEqual(e.flatten([1,[2,[3]]]),[1,2,3]);assert.deepEqual(e.unique([1,2,2]),[1,2]);});
