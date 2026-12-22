@@ -64,3 +64,5 @@ const media=require('../src/media');
 test('media pipeline',()=>{assert.ok(media.pipeline('video').includes('approval'));});
 const safety=require('../src/safety');
 test('safety locks',()=>{assert.equal(safety.allowed('coding'),true);assert.equal(safety.allowed('spending'),false);});
+const research=require('../src/research');
+test('research sandbox',()=>{assert.equal(research.experiment('limits').sandbox,true);});
