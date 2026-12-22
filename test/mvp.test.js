@@ -70,3 +70,4 @@ test('batch pipelines approval',()=>{for(const m of ['voice','social','ecommerce
 test('batch2',()=>{for(const m of ['games','practice','curriculum','report']){assert.ok(require('../src/'+m).plan().includes('sandbox'));}});
 test('batch3',()=>{for(const m of ['drawing','singing','editing','music']){assert.ok(require('../src/'+m).plan().includes('learn'));}});
 test('batch4 self add',()=>{for(const m of ['selfadd','skillcreator','toolcreator','promptopt']){assert.ok(require('../src/'+m).plan().includes('sandbox'));}});
+test('batch5 news suggest',()=>{for(const m of ['news','suggest','updates','wishlist']){assert.ok(require('../src/'+m).plan().includes('approval'));}});
