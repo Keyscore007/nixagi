@@ -76,3 +76,4 @@ test('batch7',()=>{for(const m of ['scheduler','queue','cache','logger']){assert
 test('batch8 all small',()=>{for(const m of ['customapi','apidetect','apitest','leaderboard','notify','search','rag','context','seo']){assert.ok(require('../src/'+m).plan().includes('detect'));}});
 test('hello',()=>{assert.equal(require('../src/hello').hello(),'Hello, World!');});
 test('debounce cancel',async()=>{let n=0;const d=require('../src/debounce').debounce(()=>n++,10);d();d.cancel();await new Promise(r=>setTimeout(r,30));assert.equal(n,0);});
+test('lru',()=>{const c=new (require('../src/lru').LRUCache)(2);c.put(1,1);c.put(2,2);assert.equal(c.get(1),1);c.put(3,3);assert.equal(c.get(2),-1);});
