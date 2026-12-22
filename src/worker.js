@@ -18,4 +18,8 @@ async function callModel(m,job){ console.log('trying',m.provider,m.model);
 }
 (async()=>{const task=process.argv.slice(2).join(' ')||'Say hello from nixagi';
   const r=await new Router({callModel}).run({task,prompt:'Plan this coding task briefly: '+task});
-  console.log(JSON.stringify(r,null,2));})();
+  console.log(JSON.stringify(r,null,2));
+  if(process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY){
+    try{const res=await fetch(process.env.SUPABASE_URL+'/rest/v1/runs',{method:'POST',headers:{apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+process.env.SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({task:task,status:r.status||'done',output:String(r.output||'').slice(0,2000)})});
+    console.log('supabase save',res.status);}catch(e){console.log('supabase save failed',e.message)}
+  }})();
