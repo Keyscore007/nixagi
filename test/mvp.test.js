@@ -68,3 +68,4 @@ const research=require('../src/research');
 test('research sandbox',()=>{assert.equal(research.experiment('limits').sandbox,true);});
 test('batch pipelines approval',()=>{for(const m of ['voice','social','ecommerce','animation']){assert.ok(require('../src/'+m).plan('x').includes('approval'));}});
 test('batch2',()=>{for(const m of ['games','practice','curriculum','report']){assert.ok(require('../src/'+m).plan().includes('sandbox'));}});
+test('batch3',()=>{for(const m of ['drawing','singing','editing','music']){assert.ok(require('../src/'+m).plan().includes('learn'));}});
