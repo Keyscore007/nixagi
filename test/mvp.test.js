@@ -77,3 +77,6 @@ test('batch8 all small',()=>{for(const m of ['customapi','apidetect','apitest','
 test('hello',()=>{assert.equal(require('../src/hello').hello(),'Hello, World!');});
 test('debounce cancel',async()=>{let n=0;const d=require('../src/debounce').debounce(()=>n++,10);d();d.cancel();await new Promise(r=>setTimeout(r,30));assert.equal(n,0);});
 test('lru',()=>{const c=new (require('../src/lru').LRUCache)(2);c.put(1,1);c.put(2,2);assert.equal(c.get(1),1);c.put(3,3);assert.equal(c.get(2),-1);});
+test('ultra try hard',()=>{assert.ok(require('../src/ultra').plan(true).includes('multi-brain'));});
+test('more modules',()=>{for(const m of ['throttle','memoize','pipeline']){assert.ok(require('../src/'+m).plan().includes('test'));}});
+test('retry',async()=>{let n=0;const v=await require('../src/retry').retry(()=>{if(++n<3)throw new Error();return 'ok';},3,1);assert.equal(v,'ok');});
