@@ -54,3 +54,5 @@ const {Approvals}=require('../src/approvals');
 test('approvals',()=>{const a=new Approvals();const id=a.request('post');assert.equal(a.decide(id,true).status,'approved');});
 const settings=require('../src/settings');
 test('settings idle wake',()=>{assert.equal(settings.merge().idleWakeHours,4.5);assert.equal(settings.merge().freeWillLimit,null);});
+const {Journal}=require('../src/journal');
+test('journal',()=>{const j=new Journal();j.write('learned drawing');assert.equal(j.today().length,1);});
