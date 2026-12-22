@@ -62,3 +62,5 @@ const browseragent=require('../src/browseragent');
 test('browser agent approval',()=>{assert.equal(browseragent.plan('x','post').needsApproval,true);assert.equal(browseragent.plan('x','read').needsApproval,false);});
 const media=require('../src/media');
 test('media pipeline',()=>{assert.ok(media.pipeline('video').includes('approval'));});
+const safety=require('../src/safety');
+test('safety locks',()=>{assert.equal(safety.allowed('coding'),true);assert.equal(safety.allowed('spending'),false);});
