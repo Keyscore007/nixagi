@@ -1029,10 +1029,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       renderAttachedFiles();
     }
 
+    let killOn=false;
     function triggerKillSwitch() {
+      killOn=!killOn;
       const status = document.getElementById('claude-status');
-      status.textContent = 'HALTED';
-      status.classList.add('text-error');
+      status.textContent = killOn ? 'HALTED' : 'Measuring';
+      status.classList.toggle('text-error', killOn);
+      alert(killOn ? 'Kill switch ON' : 'Kill switch OFF');
     }
   </script>
 
