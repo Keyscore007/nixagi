@@ -4,9 +4,9 @@ pub mod router {
     pub struct Model { pub provider:&'static str, pub model:&'static str, pub env:&'static str }
     pub const CHAIN:&[Model]=&[
         Model{provider:"openrouter",model:"nvidia/nemotron-3-ultra-550b-a55b:free",env:"OPENROUTER_API_KEY"},
-        Model{provider:"gemini",model:"gemini-flash-latest",env:"GEMINI_API_KEY"},
         Model{provider:"groq",model:"openai/gpt-oss-120b",env:"GROQ_API_KEY"},
         Model{provider:"openrouter",model:"recursive/flint-v1.1:free",env:"OPENROUTER_API_KEY"},
+        Model{provider:"gemini",model:"gemini-2.5-flash",env:"GEMINI_API_KEY"},
     ];
     #[derive(Debug,PartialEq)]
     pub enum Outcome { Done{provider:String,model:String,out:String}, Queued{reason:String} }
