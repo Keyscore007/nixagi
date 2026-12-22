@@ -58,3 +58,5 @@ const {Journal}=require('../src/journal');
 test('journal',()=>{const j=new Journal();j.write('learned drawing');assert.equal(j.today().length,1);});
 const ensemble=require('../src/ensemble');
 test('ensemble big task',()=>{assert.equal(ensemble.plan('build website').mode,'multi-brain');assert.equal(ensemble.plan('fix typo').mode,'single');});
+const browseragent=require('../src/browseragent');
+test('browser agent approval',()=>{assert.equal(browseragent.plan('x','post').needsApproval,true);assert.equal(browseragent.plan('x','read').needsApproval,false);});
