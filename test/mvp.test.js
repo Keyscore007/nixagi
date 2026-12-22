@@ -75,3 +75,4 @@ test('batch6',()=>{for(const m of ['health','status','metrics','backup']){assert
 test('batch7',()=>{for(const m of ['scheduler','queue','cache','logger']){assert.ok(require('../src/'+m).plan().includes('run'));}});
 test('batch8 all small',()=>{for(const m of ['customapi','apidetect','apitest','leaderboard','notify','search','rag','context','seo']){assert.ok(require('../src/'+m).plan().includes('detect'));}});
 test('hello',()=>{assert.equal(require('../src/hello').hello(),'Hello, World!');});
+test('debounce cancel',async()=>{let n=0;const d=require('../src/debounce').debounce(()=>n++,10);d();d.cancel();await new Promise(r=>setTimeout(r,30));assert.equal(n,0);});
