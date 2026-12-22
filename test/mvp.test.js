@@ -81,3 +81,5 @@ test('ultra try hard',()=>{assert.ok(require('../src/ultra').plan(true).includes
 test('more modules',()=>{for(const m of ['throttle','memoize','pipeline']){assert.ok(require('../src/'+m).plan().includes('test'));}});
 test('retry',async()=>{let n=0;const v=await require('../src/retry').retry(()=>{if(++n<3)throw new Error();return 'ok';},3,1);assert.equal(v,'ok');});
 test('vfx 3d',()=>{for(const m of ['vfx','modeling3d','render']){assert.ok(require('../src/'+m).plan().includes('render'));}});
+test('coding loop',()=>{assert.ok(require('../src/codingloop').steps().includes('merge-if-pass'));});
+test('fast finish',()=>{for(const m of ['freewilllive','supawire','launchcheck']){assert.ok(require('../src/'+m).plan().includes('run'));}});
