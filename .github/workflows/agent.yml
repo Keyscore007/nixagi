@@ -1,0 +1,19 @@
+name: agent-worker
+on:
+  workflow_dispatch:
+    inputs: {task: {description: 'Task for nixagi', required: true}}
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm test
+      - name: Agent run (needs model keys in Actions secrets)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node src/worker.js "${{ inputs.task }}"
