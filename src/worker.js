@@ -1,0 +1,18 @@
+// Control-job worker: model calls here; untrusted code tests run in CI sandbox job.
+const {Router}=require('./router');
+async function callModel(m,job){
+  if(m.provider==='openrouter'||m.provider==='groq'){
+    const url=m.provider==='groq'?'https://api.groq.com/openai/v1/chat/completions':'https://openrouter.ai/api/v1/chat/completions';
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env[m.env]},
+      body:JSON.stringify({model:m.model,messages:[{role:'user',content:job.prompt||job.task||''}]})});
+    if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));
+    const j=await r.json();return j.choices[0].message.content;
+  }
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m.model+':generateContent?key='+process.env[m.env],
+    {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:job.prompt||job.task||''}]}]})});
+  if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));
+  const j=await r.json();return j.candidates[0].content.parts.map(p=>p.text).join('');
+}
+(async()=>{const task=process.argv.slice(2).join(' ')||'Say hello from nixagi';
+  const r=await new Router({callModel}).run({task,prompt:'Plan this coding task briefly: '+task});
+  console.log(JSON.stringify(r,null,2));})();
