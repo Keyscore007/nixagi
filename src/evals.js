@@ -1,0 +1,4 @@
+const TASKS=[['add fn','Write add(a,b) with test'],['fix bug','Fix off-by-one loop'],['refactor','Extract helper, keep tests green'],['api','Add health endpoint'],['parser','Parse CSV safely'],['cache','Add LRU cache'],['auth','Block protected paths'],['router','Switch on 429 no downgrade'],['review','Review diff, find bug'],['docs','Write README usage'],['cli','Add --name flag'],['error','Handle timeout retry'],['db','Query lessons by tag'],['skill','Rank skills by score'],['quota','Stop at usage limit'],['freewill','Journal experiment'],['rollback','Rollback failed merge'],['security','Reject path escape'],['perf','Cut latency, measure'],['ui','Level bar top-right']];
+function score(results){const pass=results.filter(r=>r.pass).length;return{pass,total:results.length,pct:Math.round(pass/results.length*100)};}
+function levelPct(evalPct,claudeRef=90){return Math.min(100,Math.round(evalPct/claudeRef*100));}
+module.exports={TASKS,score,levelPct};
