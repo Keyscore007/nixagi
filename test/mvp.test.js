@@ -16,3 +16,7 @@ test('loop fixes then reviews',async()=>{let tries=0;
 test('all agents registered',async()=>{const {AGENTS}=await import('../src/agents.js');assert.ok(AGENTS.length>=18);assert.ok(AGENTS.find(a=>a.id==='freewill'));});
 const {TASKS,score,levelPct}=require('../src/evals');
 test('evals 20 + level',()=>{assert.equal(TASKS.length,20);assert.equal(score([{pass:1},{pass:0}]).pct,50);assert.ok(levelPct(45)===50);});
+const {Lessons}=require('../src/memory');const sf=require('../src/skillfinder');
+test('lessons+skillfinder',()=>{const l=new Lessons();l.add('rust','use cargo test');assert.equal(l.find('rust').length,1);
+assert.equal(sf.top([{job:'code',score:90,cost:1},{job:'code',score:50,cost:1}],'code').score,90);
+assert.equal(sf.safe({licenseOk:1,sandboxPass:1,free:1}),true);});
