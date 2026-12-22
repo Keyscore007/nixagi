@@ -20,3 +20,6 @@ const {Lessons}=require('../src/memory');const sf=require('../src/skillfinder');
 test('lessons+skillfinder',()=>{const l=new Lessons();l.add('rust','use cargo test');assert.equal(l.find('rust').length,1);
 assert.equal(sf.top([{job:'code',score:90,cost:1},{job:'code',score:50,cost:1}],'code').score,90);
 assert.equal(sf.safe({licenseOk:1,sandboxPass:1,free:1}),true);});
+const si=require('../src/selfimprove');const {FreeWill}=require('../src/freewill');
+test('selfimprove+freewill',()=>{assert.equal(si.decide(50,60,true).action,'merge');assert.equal(si.decide(50,60,false).action,'rollback');
+assert.equal(si.canEdit('docs/SAFETY_LOCKS.md'),false);const f=new FreeWill(1);assert.equal(f.log('game').ok,true);assert.equal(f.log('more').ok,false);});
