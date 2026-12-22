@@ -78,3 +78,4 @@ mod tests{
           |_|{tries+=1;(tries>1,"fail".into())},|_|true,3);
         assert_eq!(s,agent_loop::Status::Done);assert_eq!(a,1);}
 }
+pub mod evals { pub fn level_pct(eval_pct:f64)->f64{ (eval_pct/90.0*100.0).min(100.0) } }
