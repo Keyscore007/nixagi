@@ -84,3 +84,4 @@ test('vfx 3d',()=>{for(const m of ['vfx','modeling3d','render']){assert.ok(requi
 test('coding loop',()=>{assert.ok(require('../src/codingloop').steps().includes('merge-if-pass'));});
 test('fast finish',()=>{for(const m of ['freewilllive','supawire','launchcheck']){assert.ok(require('../src/'+m).plan().includes('run'));}});
 test('selfedit',()=>{for(const m of ['selfedit','mergeguard','activity']){assert.ok(require('../src/'+m).plan().includes('merge'));}});
+test('big loop',async()=>{const r=await require('../src/bigloop').run('x',async()=>'p',async()=>{},async()=>true);assert.equal(r.merged,true);});
