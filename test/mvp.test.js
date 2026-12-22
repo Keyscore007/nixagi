@@ -29,3 +29,5 @@ const {runEvals}=require('../src/evalrunner');
 test('evalrunner real',async()=>{const r=await runEvals(async()=>'long enough output');assert.equal(r.total,20);assert.equal(r.pass,20);});
 const ov=require('../src/overseer');
 test('overseer',()=>{assert.equal(ov.check({tests:true}).ok,true);assert.equal(ov.check({}).ok,false);});
+const {teamFor}=require('../src/teams');
+test('teams',()=>{assert.ok(teamFor('make reel').includes('content'));assert.deepEqual(teamFor('fix bug'),['nixagi-main']);});
