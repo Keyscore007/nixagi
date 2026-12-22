@@ -85,3 +85,4 @@ test('coding loop',()=>{assert.ok(require('../src/codingloop').steps().includes(
 test('fast finish',()=>{for(const m of ['freewilllive','supawire','launchcheck']){assert.ok(require('../src/'+m).plan().includes('run'));}});
 test('selfedit',()=>{for(const m of ['selfedit','mergeguard','activity']){assert.ok(require('../src/'+m).plan().includes('merge'));}});
 test('big loop',async()=>{const r=await require('../src/bigloop').run('x',async()=>'p',async()=>{},async()=>true);assert.equal(r.merged,true);});
+test('final',()=>{for(const m of ['uiwire','deploycheck','finalqa']){assert.ok(require('../src/'+m).plan().includes('verify'));}});
