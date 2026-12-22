@@ -25,3 +25,5 @@ test('selfimprove+freewill',()=>{assert.equal(si.decide(50,60,true).action,'merg
 assert.equal(si.canEdit('docs/SAFETY_LOCKS.md'),false);const f=new FreeWill(1);assert.equal(f.log('game').ok,true);assert.equal(f.log('more').ok,false);});
 const {Quota}=require('../src/quota');
 test('quota',()=>{const q=new Quota({groq:1});assert.equal(q.use('groq'),true);assert.equal(q.use('groq'),false);});
+const {runEvals}=require('../src/evalrunner');
+test('evalrunner real',async()=>{const r=await runEvals(async()=>'long enough output');assert.equal(r.total,20);assert.equal(r.pass,20);});
