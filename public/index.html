@@ -1,14 +1,1043 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>nixagi</title>
-<style>body{margin:0;font-family:system-ui;background:#0b0f17;color:#e8eef7}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
-.level{background:#162033;border:1px solid #263650;border-radius:999px;padding:8px 14px}
-main{padding:24px 20px;max-width:880px}h1{font-size:40px;margin:0 0 8px}
-.card{background:#111a2a;border:1px solid #22314d;border-radius:16px;padding:18px;margin:14px 0}
-</style></head><body>
-<header><strong>nixagi</strong><div class="level">Claude level: --% · ETA --</div></header>
-<main><h1>nixagi</h1><p>Self-improving coding agent. Sprint 0 foundation live.</p>
-<div class="card">Sprint 1 MVP coder: router + tools + loop + reviewer built, tests 4/4. OpenRouter live PASS. Groq+NVIDIA added.</div>
-<div class="card">Free Will: locked until Gate G4. Safety locks on.</div>
-<div class='card'><label>Task for nixagi<br><textarea id='task' rows='3' style='width:100%'></textarea></label><br><button onclick="document.getElementById('out').textContent='Queued locally. Live run needs model keys in env.'">Run task</button><pre id='out'></pre></div></main></body></html>
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nixagi — AGI Command Interface</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#050507',
+        'dark-primary-container': '#E4E4E7',
+        'dark-on-primary-container': '#050507',
+        'dark-secondary': '#EF4444',
+        'dark-on-secondary': '#050507',
+        'dark-secondary-container': '#7F1D1D',
+        'dark-on-secondary-container': '#FECACA',
+        'dark-tertiary': '#A3A3AD',
+        'dark-on-tertiary': '#050507',
+        'dark-tertiary-container': '#27272A',
+        'dark-on-tertiary-container': '#F4F4F5',
+        'dark-error': '#EF4444',
+        'dark-on-error': '#050507',
+        'dark-error-container': '#450A0A',
+        'dark-on-error-container': '#FCA5A5',
+        'dark-background': '#050507',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#050507',
+        'dark-surface-dim': '#030304',
+        'dark-surface-bright': '#18181C',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#101014',
+        'dark-surface-container': '#16161B',
+        'dark-surface-container-high': '#1E1E24',
+        'dark-surface-container-highest': '#27272F',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1E1E24',
+        'dark-on-surface-variant': '#A3A3AD',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272F',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#050507',
+        'dark-inverse-primary': '#050507',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Living Obsidian Canvas with Roaming Crimson Core & Neural Grid */
+    .agi-canvas {
+      background-color: #050507;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .neural-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 90%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .refraction-orb-1 {
+      position: fixed;
+      top: -120px;
+      left: 16%;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 72%);
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orb-drift 16s ease-in-out infinite alternate;
+    }
+
+    .refraction-orb-2 {
+      position: fixed;
+      width: 540px;
+      height: 540px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.24) 0%, rgba(185, 28, 28, 0.10) 42%, transparent 72%);
+      filter: blur(52px);
+      pointer-events: none;
+      z-index: 0;
+      animation: crimson-roam 22s ease-in-out infinite;
+    }
+
+    @keyframes orb-drift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.1); }
+    }
+
+    @keyframes crimson-roam {
+      0%   { top: 62%; left: 68%; transform: translate(-50%, -50%) scale(1); }
+      20%  { top: 45%; left: 10%; transform: translate(-50%, -50%) scale(1.14); }
+      42%  { top: 14%; left: 54%; transform: translate(-50%, -50%) scale(0.95); }
+      65%  { top: 28%; left: 82%; transform: translate(-50%, -50%) scale(1.12); }
+      84%  { top: 76%; left: 26%; transform: translate(-50%, -50%) scale(1.04); }
+      100% { top: 62%; left: 68%; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* True Liquid Glass Material */
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.022) 100%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
+        0 24px 48px -12px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Extra-Transparent Liquid Glass for Left Sidebar */
+    .liquid-glass-sidebar {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.008) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 20px 44px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    .liquid-glass-subtle {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Hyper-Detailed Autonomous Talking Robotic Red Skull Animations */
+    @keyframes skull-autonomous-roam {
+      0%   { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+      18%  { transform: translate(-4px, -6px) rotate(-2.8deg) scale(1.018); }
+      38%  { transform: translate(5px, -3px) rotate(2.2deg) scale(1.006); }
+      56%  { transform: translate(2px, -8px) rotate(-1.4deg) scale(1.022); }
+      78%  { transform: translate(-5px, -2px) rotate(3deg) scale(1.01); }
+      100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+    }
+
+    @keyframes jaw-speak {
+      0%, 100% { transform: translateY(0px); }
+      16%      { transform: translateY(6px); }
+      32%      { transform: translateY(1.5px); }
+      52%      { transform: translateY(8px); }
+      70%      { transform: translateY(2.5px); }
+      84%      { transform: translateY(5px); }
+    }
+
+    @keyframes optic-scan {
+      0%, 100% { opacity: 1; transform: translateX(0px); }
+      30%      { opacity: 0.95; transform: translateX(2.5px); }
+      48%      { opacity: 0.35; transform: translateX(2.5px); }
+      52%      { opacity: 1; transform: translateX(-2.5px); }
+      80%      { opacity: 0.95; transform: translateX(-1px); }
+    }
+
+    @keyframes wire-pulse {
+      0%   { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes reticle-spin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes reticle-spin-rev {
+      0%   { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes voice-wave {
+      0%, 100% { transform: scaleY(0.35); }
+      50%      { transform: scaleY(1); }
+    }
+
+    @keyframes bot-hover {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    @keyframes zzz-float {
+      0%   { opacity: 0; transform: translate(0px, 2px) scale(0.8); }
+      40%  { opacity: 1; transform: translate(3px, -4px) scale(1); }
+      100% { opacity: 0; transform: translate(7px, -11px) scale(1.1); }
+    }
+
+    .skull-roaming {
+      animation: skull-autonomous-roam 6.5s ease-in-out infinite;
+      transform-origin: center;
+      transition: filter 0.4s ease;
+    }
+
+    .skull-flare {
+      filter: drop-shadow(0 0 36px rgba(239, 68, 68, 0.9)) brightness(1.25);
+    }
+
+    .skull-jaw-talking {
+      animation: jaw-speak 0.72s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .skull-optics {
+      animation: optic-scan 3.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .wire-flow {
+      stroke-dasharray: 4 10;
+      animation: wire-pulse 1.6s linear infinite;
+    }
+
+    .wire-flow-fast {
+      stroke-dasharray: 3 8;
+      animation: wire-pulse 0.95s linear infinite;
+    }
+
+    .reticle-cw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: reticle-spin 8s linear infinite;
+    }
+
+    .reticle-ccw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: reticle-spin-rev 6s linear infinite;
+    }
+
+    .wave-bar-1 { animation: voice-wave 0.6s ease-in-out infinite; transform-origin: center; }
+    .wave-bar-2 { animation: voice-wave 0.45s ease-in-out 0.1s infinite; transform-origin: center; }
+    .wave-bar-3 { animation: voice-wave 0.7s ease-in-out 0.2s infinite; transform-origin: center; }
+    .wave-bar-4 { animation: voice-wave 0.5s ease-in-out 0.15s infinite; transform-origin: center; }
+    .wave-bar-5 { animation: voice-wave 0.65s ease-in-out 0.05s infinite; transform-origin: center; }
+
+    /* Autonomous Micro-Robot Companion */
+    #mini-bot {
+      position: fixed;
+      left: 244px;
+      top: 120px;
+      width: 36px;
+      height: 40px;
+      z-index: 15;
+      cursor: pointer;
+      transition:
+        left 1.7s cubic-bezier(0.22, 1, 0.36, 1),
+        top 1.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease;
+    }
+
+    .bot-float {
+      animation: bot-hover 1.9s ease-in-out infinite;
+    }
+
+    .bot-zzz {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #mini-bot.bot-sleeping .bot-zzz {
+      animation: zzz-float 1.8s ease-in-out infinite;
+    }
+
+    #mini-bot.bot-sleeping .bot-visor {
+      opacity: 0.28;
+    }
+
+    .paused-anim * {
+      animation-play-state: paused !important;
+    }
+  </style>
+</head>
+<body class="agi-canvas text-dark-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Neural Grid & Roaming Refraction Orbs behind Liquid Glass -->
+  <div class="neural-grid" aria-hidden="true"></div>
+  <div class="refraction-orb-1" aria-hidden="true"></div>
+  <div class="refraction-orb-2" aria-hidden="true"></div>
+
+  <!-- Autonomous Micro-Robot Companion (Peeks behind menu, sleeps on nixagi, enters/exits skull) -->
+  <div id="mini-bot" title="nixagi micro-drone (click to redirect)" aria-hidden="true">
+    <div class="bot-float relative w-full h-full">
+      <span class="bot-zzz absolute -top-3 right-0 font-mono text-mono-sm text-dark-secondary">z</span>
+      <svg viewBox="0 0 40 44" class="w-full h-full drop-shadow-[0_0_10px_rgba(239,68,68,0.55)]">
+        <!-- Antenna -->
+        <line x1="20" y1="7" x2="20" y2="2" stroke="#A3A3AD" stroke-width="1.4" stroke-linecap="round"></line>
+        <circle cx="20" cy="2" r="1.8" fill="#EF4444"></circle>
+        <!-- Tiny Side Arms -->
+        <path d="M8 22 L4 25 L6 28" fill="none" stroke="#A3A3AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M32 22 L36 25 L34 28" fill="none" stroke="#A3A3AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+        <!-- Domed Cyber Body -->
+        <rect x="9" y="8" width="22" height="22" rx="8" fill="#101014" stroke="#E4E4E7" stroke-width="1.4"></rect>
+        <!-- Visor -->
+        <rect x="12" y="13" width="16" height="8" rx="4" fill="#050507" stroke="#71717A" stroke-width="0.8"></rect>
+        <g class="bot-visor">
+          <circle cx="16.5" cy="17" r="1.8" fill="#EF4444"></circle>
+          <circle cx="23.5" cy="17" r="1.8" fill="#EF4444"></circle>
+          <line x1="18.5" y1="17" x2="21.5" y2="17" stroke="#FCA5A5" stroke-width="0.8"></line>
+        </g>
+        <!-- Micro-Chassis Vent -->
+        <line x1="15" y1="25" x2="25" y2="25" stroke="#71717A" stroke-width="1" stroke-dasharray="2 2"></line>
+        <!-- Hover Thruster -->
+        <path d="M15 30 L25 30 L22 35 L18 35 Z" fill="#27272A" stroke="#71717A" stroke-width="0.9"></path>
+        <ellipse cx="20" cy="38" rx="4" ry="1.8" fill="#EF4444" opacity="0.75"></ellipse>
+      </svg>
+    </div>
+  </div>
+
+  <!-- LEFT SIDEBAR NAVIGATION (All Menus on the Left) -->
+  <aside id="left-sidebar" class="relative z-20 w-64 shrink-0 min-h-[1024px] p-gutter-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="liquid-glass-sidebar rounded-lg p-gutter-md flex flex-col gap-gutter-lg h-full">
+
+      <!-- Brand -->
+      <div class="flex items-center justify-between px-gutter-xs pt-gutter-xs">
+        <div id="nixagi-brand" class="flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-dark-secondary animate-pulse" aria-hidden="true"></span>
+          <span class="font-headline text-headline-md text-dark-on-surface tracking-tight" data-design-text-token="headline-md">nixagi</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full liquid-glass-subtle font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">AGI</span>
+      </div>
+
+      <!-- Left Navigation Menu -->
+      <nav aria-label="Main navigation" role="tablist" aria-orientation="vertical" class="flex flex-col gap-gutter-xs">
+        <button role="tab" id="nav-command" aria-selected="true" aria-controls="section-command" tabindex="0" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-all duration-surface-enter ease-surface-enter text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+          <span data-design-text-token="label-lg">Command</span>
+        </button>
+
+        <button role="tab" id="nav-freewill" aria-selected="false" aria-controls="section-freewill" tabindex="-1" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high/60 font-label text-label-lg transition-all duration-surface-enter ease-surface-enter text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+          <span data-design-text-token="label-lg">Free Will</span>
+        </button>
+
+        <button role="tab" id="nav-models" aria-selected="false" aria-controls="section-models" tabindex="-1" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high/60 font-label text-label-lg transition-all duration-surface-enter ease-surface-enter text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+          <span data-design-text-token="label-lg">Models</span>
+        </button>
+
+        <button role="tab" id="nav-skills" aria-selected="false" aria-controls="section-skills" tabindex="-1" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high/60 font-label text-label-lg transition-all duration-surface-enter ease-state-change text-left">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">extension</span>
+            <span data-design-text-token="label-lg">Skills</span>
+          </span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">170</span>
+        </button>
+
+        <button role="tab" id="nav-evals" aria-selected="false" aria-controls="section-evals" tabindex="-1" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high/60 font-label text-label-lg transition-all duration-surface-enter ease-surface-enter text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          <span data-design-text-token="label-lg">Evals</span>
+        </button>
+
+        <button role="tab" id="nav-safety" aria-selected="false" aria-controls="section-safety" tabindex="-1" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high/60 font-label text-label-lg transition-all duration-surface-enter ease-surface-enter text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_lock</span>
+          <span data-design-text-token="label-lg">Safety</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Sidebar Controls -->
+      <div class="mt-auto flex flex-col gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+        <button id="kill-switch-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs liquid-glass-subtle hover:bg-dark-primary hover:text-dark-on-primary text-dark-on-surface px-gutter-md py-gutter-sm rounded-full font-label text-label-lg transition-all duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">power_settings_new</span>
+          <span data-design-text-token="label-lg">Kill Free Will</span>
+        </button>
+        <div class="flex items-center justify-between px-gutter-sm">
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Rust v0.4.2</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">5/5 Locks</span>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN CONTENT AREA -->
+  <div class="relative z-10 flex-1 min-h-[1024px] flex flex-col p-gutter-lg gap-gutter-lg max-w-5xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Right Bar: Always-Visible Claude-Level % Progress Pill -->
+    <div class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">SYSTEM // AUTONOMOUS CODING CORE</span>
+      </div>
+
+      <div class="relative">
+        <button id="claude-level-trigger" type="button" aria-expanded="false" aria-controls="claude-level-popover" class="liquid-glass rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-md hover:border-dark-primary transition-all duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Claude-level</span>
+            <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">64.2%</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">~11d</span>
+          </div>
+          <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
+            <div class="h-full bg-dark-primary rounded-full" style="width: 64.2%;"></div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div id="claude-level-popover" hidden class="liquid-glass absolute right-0 mt-gutter-sm w-72 rounded-md p-gutter-md z-40 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Claude Benchmark</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">+4.8% / wk</span>
+          </div>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Next autonomous practice: 12 Rust borrow drills at 23:00 IST.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: COMMAND (Talking Robotic Red Skull AI + Simple Command Input) -->
+    <main id="section-command" role="tabpanel" aria-labelledby="nav-command" class="flex flex-col gap-gutter-lg">
+
+      <!-- Autonomous Talking Robotic Red Skull AI Hero Card -->
+      <section id="skull-stage" class="liquid-glass rounded-xl p-gutter-xl flex flex-col md:flex-row items-center gap-gutter-xl">
+
+        <!-- Hyper-Detailed Animated Robotic Red Skull (ONLY Red Element) -->
+        <div id="skull-anchor" class="relative shrink-0 w-48 h-48 flex items-center justify-center">
+          <div id="skull-roam-wrap" class="skull-roaming w-44 h-44 flex items-center justify-center">
+            <svg viewBox="0 0 240 260" class="w-full h-full drop-shadow-[0_0_28px_rgba(239,68,68,0.52)]" aria-label="nixagi hyper-detailed robotic red skull AI">
+              <defs>
+                <radialGradient id="skull-core-glow" cx="50%" cy="42%" r="52%">
+                  <stop offset="0%" stop-color="#450A0A" stop-opacity="0.95"></stop>
+                  <stop offset="65%" stop-color="#1A0306" stop-opacity="0.98"></stop>
+                  <stop offset="100%" stop-color="#090102" stop-opacity="1"></stop>
+                </radialGradient>
+                <linearGradient id="armor-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#EF4444" stop-opacity="0.9"></stop>
+                  <stop offset="50%" stop-color="#991B1B" stop-opacity="0.7"></stop>
+                  <stop offset="100%" stop-color="#450A0A" stop-opacity="0.9"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Background Exposed Neck & Spine Micro-Cables (Always Flexing/Pulsing) -->
+              <g opacity="0.88">
+                <path d="M88 214 C84 232 76 244 72 254" fill="none" stroke="#7F1D1D" stroke-width="2.2"></path>
+                <path d="M98 216 C97 234 95 245 94 256" fill="none" stroke="#991B1B" stroke-width="1.8"></path>
+                <path d="M120 216 L120 256" fill="none" stroke="#7F1D1D" stroke-width="2.8"></path>
+                <path d="M142 216 C143 234 145 245 146 256" fill="none" stroke="#991B1B" stroke-width="1.8"></path>
+                <path d="M152 214 C156 232 164 244 168 254" fill="none" stroke="#7F1D1D" stroke-width="2.2"></path>
+                <!-- Ultra-thin live fiber-optic neck wires -->
+                <path d="M88 214 C84 232 76 244 72 254" fill="none" stroke="#FCA5A5" stroke-width="0.6" class="wire-flow"></path>
+                <path d="M120 216 L120 256" fill="none" stroke="#EF4444" stroke-width="0.75" class="wire-flow-fast"></path>
+                <path d="M152 214 C156 232 164 244 168 254" fill="none" stroke="#FCA5A5" stroke-width="0.6" class="wire-flow"></path>
+              </g>
+
+              <!-- Outer Cybernetic Cranium Shell -->
+              <path d="M120 18 C64 18 36 56 36 106 C36 132 46 150 56 164 L64 188 L176 188 L184 164 C194 150 204 132 204 106 C204 56 176 18 120 18 Z" fill="url(#skull-core-glow)" stroke="#EF4444" stroke-width="2.6"></path>
+
+              <!-- Secondary Recessed Cranial Sub-Frame -->
+              <path d="M120 24 C72 24 44 58 44 104 C44 126 52 142 62 154 L70 176 L170 176 L178 154 C188 142 196 126 196 104 C196 58 168 24 120 24 Z" fill="none" stroke="#7F1D1D" stroke-width="1"></path>
+
+              <!-- Sagittal Crest & Cranial Armor Plate Seams -->
+              <path d="M120 18 L120 74 M82 28 L96 74 M158 28 L144 74 M52 64 L84 82 M188 64 L156 82" stroke="#991B1B" stroke-width="1.3" stroke-linecap="round"></path>
+              <path d="M40 94 L58 98 M200 94 L182 98 M44 118 L58 116 M196 118 L182 116" stroke="#DC2626" stroke-width="1.1"></path>
+
+              <!-- Temple Cooling Vents (Left & Right) -->
+              <g stroke="#EF4444" stroke-width="0.9" opacity="0.85">
+                <line x1="44" y1="84" x2="54" y2="86"></line><line x1="42" y1="89" x2="53" y2="91"></line><line x1="41" y1="94" x2="52" y2="96"></line>
+                <line x1="196" y1="84" x2="186" y2="86"></line><line x1="198" y1="89" x2="187" y2="91"></line><line x1="199" y1="94" x2="188" y2="96"></line>
+              </g>
+
+              <!-- Ultra-Thin Micro-Wires & Neural Filaments (Base + Animated Pulse) -->
+              <g fill="none" stroke-linecap="round">
+                <!-- Base micro-wires -->
+                <path d="M120 42 C100 44 82 54 68 72 C60 82 54 98 56 116" stroke="#7F1D1D" stroke-width="0.7"></path>
+                <path d="M120 42 C140 44 158 54 172 72 C180 82 186 98 184 116" stroke="#7F1D1D" stroke-width="0.7"></path>
+                <path d="M110 56 C96 64 88 74 82 88" stroke="#991B1B" stroke-width="0.6"></path>
+                <path d="M130 56 C144 64 152 74 158 88" stroke="#991B1B" stroke-width="0.6"></path>
+                <path d="M62 128 C72 138 82 146 92 152" stroke="#7F1D1D" stroke-width="0.65"></path>
+                <path d="M178 128 C168 138 158 146 148 152" stroke="#7F1D1D" stroke-width="0.65"></path>
+                <path d="M74 134 C86 144 96 150 104 156" stroke="#991B1B" stroke-width="0.55"></path>
+                <path d="M166 134 C154 144 144 150 136 156" stroke="#991B1B" stroke-width="0.55"></path>
+
+                <!-- Live Flowing Crimson Current Pulses -->
+                <path d="M120 42 C100 44 82 54 68 72 C60 82 54 98 56 116" stroke="#FCA5A5" stroke-width="0.65" class="wire-flow"></path>
+                <path d="M120 42 C140 44 158 54 172 72 C180 82 186 98 184 116" stroke="#FCA5A5" stroke-width="0.65" class="wire-flow"></path>
+                <path d="M110 56 C96 64 88 74 82 88" stroke="#EF4444" stroke-width="0.6" class="wire-flow-fast"></path>
+                <path d="M130 56 C144 64 152 74 158 88" stroke="#EF4444" stroke-width="0.6" class="wire-flow-fast"></path>
+                <path d="M62 128 C72 138 82 146 92 152" stroke="#FCA5A5" stroke-width="0.6" class="wire-flow-fast"></path>
+                <path d="M178 128 C168 138 158 146 148 152" stroke="#FCA5A5" stroke-width="0.6" class="wire-flow-fast"></path>
+              </g>
+
+              <!-- Forehead Neural Core & Docking Port (Where Mini-Bot Enters/Exits) -->
+              <polygon points="120,38 133,54 120,70 107,54" fill="#1F0407" stroke="#EF4444" stroke-width="1.4"></polygon>
+              <polygon points="120,44 127,54 120,64 113,54" fill="#DC2626" stroke="#FCA5A5" stroke-width="0.7"></polygon>
+              <circle cx="120" cy="54" r="2.2" fill="#FEE2E2"></circle>
+
+              <!-- Micro-Rivets on Cranium -->
+              <g fill="#FCA5A5" opacity="0.75">
+                <circle cx="78" cy="38" r="1"></circle><circle cx="162" cy="38" r="1"></circle>
+                <circle cx="56" cy="70" r="1"></circle><circle cx="184" cy="70" r="1"></circle>
+                <circle cx="64" cy="148" r="1"></circle><circle cx="176" cy="148" r="1"></circle>
+              </g>
+
+              <!-- Zygomatic Cheek Armor Plates -->
+              <path d="M46 130 L78 146 L72 172 L52 156 Z" fill="#1F0407" stroke="#DC2626" stroke-width="1.6"></path>
+              <path d="M194 130 L162 146 L168 172 L188 156 Z" fill="#1F0407" stroke="#DC2626" stroke-width="1.6"></path>
+              <line x1="56" y1="142" x2="72" y2="152" stroke="#EF4444" stroke-width="0.7"></line>
+              <line x1="184" y1="142" x2="168" y2="152" stroke="#EF4444" stroke-width="0.7"></line>
+
+              <!-- Deep-Set Armored Eye Sockets -->
+              <polygon points="56,96 102,102 98,128 60,124" fill="#040102" stroke="#EF4444" stroke-width="2.2"></polygon>
+              <polygon points="184,96 138,102 142,128 180,124" fill="#040102" stroke="#EF4444" stroke-width="2.2"></polygon>
+              <!-- Inner Socket Bevel -->
+              <polygon points="60,100 98,105 95,124 64,121" fill="none" stroke="#7F1D1D" stroke-width="0.8"></polygon>
+              <polygon points="180,100 142,105 145,124 176,121" fill="none" stroke="#7F1D1D" stroke-width="0.8"></polygon>
+
+              <!-- Multi-Ring Rotating Optic Reticles & Glowing Pupils -->
+              <g class="skull-optics">
+                <!-- Left Optic -->
+                <circle cx="79" cy="112" r="10" fill="none" stroke="#DC2626" stroke-width="0.9" stroke-dasharray="3 2" class="reticle-cw"></circle>
+                <circle cx="79" cy="112" r="6.5" fill="none" stroke="#EF4444" stroke-width="1.1" stroke-dasharray="5 3" class="reticle-ccw"></circle>
+                <circle cx="79" cy="112" r="3.6" fill="#EF4444"></circle>
+                <circle cx="79" cy="112" r="1.4" fill="#FEE2E2"></circle>
+                <!-- Right Optic -->
+                <circle cx="161" cy="112" r="10" fill="none" stroke="#DC2626" stroke-width="0.9" stroke-dasharray="3 2" class="reticle-ccw"></circle>
+                <circle cx="161" cy="112" r="6.5" fill="none" stroke="#EF4444" stroke-width="1.1" stroke-dasharray="5 3" class="reticle-cw"></circle>
+                <circle cx="161" cy="112" r="3.6" fill="#EF4444"></circle>
+                <circle cx="161" cy="112" r="1.4" fill="#FEE2E2"></circle>
+              </g>
+
+              <!-- Nasal Cavity Sensor -->
+              <polygon points="120,122 109,146 131,146" fill="#050102" stroke="#DC2626" stroke-width="1.6"></polygon>
+              <line x1="120" y1="125" x2="120" y2="146" stroke="#7F1D1D" stroke-width="1"></line>
+              <circle cx="120" cy="138" r="1.5" fill="#EF4444"></circle>
+
+              <!-- Upper Maxilla & Machined Teeth -->
+              <rect x="82" y="160" width="76" height="16" rx="2" fill="#050102" stroke="#DC2626" stroke-width="1.6"></rect>
+              <g stroke="#EF4444" stroke-width="1.4">
+                <line x1="92" y1="160" x2="92" y2="176"></line>
+                <line x1="102" y1="160" x2="102" y2="176"></line>
+                <line x1="111" y1="160" x2="111" y2="176"></line>
+                <line x1="120" y1="160" x2="120" y2="176"></line>
+                <line x1="129" y1="160" x2="129" y2="176"></line>
+                <line x1="138" y1="160" x2="138" y2="176"></line>
+                <line x1="148" y1="160" x2="148" y2="176"></line>
+              </g>
+
+              <!-- Jaw Hinge Hydraulic Pistons (Fixed Upper Mounts) -->
+              <line x1="68" y1="168" x2="72" y2="190" stroke="#7F1D1D" stroke-width="2.5"></line>
+              <line x1="172" y1="168" x2="168" y2="190" stroke="#7F1D1D" stroke-width="2.5"></line>
+
+              <!-- Articulated Talking Robotic Jaw -->
+              <g class="skull-jaw-talking">
+                <path d="M68 184 L78 220 L162 220 L172 184 L158 184 L152 198 L88 198 L82 184 Z" fill="#180407" stroke="#EF4444" stroke-width="2.2"></path>
+                <!-- Lower Teeth -->
+                <rect x="84" y="182" width="72" height="14" rx="2" fill="#050102" stroke="#DC2626" stroke-width="1.4"></rect>
+                <g stroke="#EF4444" stroke-width="1.3">
+                  <line x1="94" y1="182" x2="94" y2="196"></line>
+                  <line x1="104" y1="182" x2="104" y2="196"></line>
+                  <line x1="114" y1="182" x2="114" y2="196"></line>
+                  <line x1="126" y1="182" x2="126" y2="196"></line>
+                  <line x1="136" y1="182" x2="136" y2="196"></line>
+                  <line x1="146" y1="182" x2="146" y2="196"></line>
+                </g>
+                <!-- Chin Hydraulic Actuator & Vocalizer Grille -->
+                <rect x="106" y="204" width="28" height="8" rx="2" fill="#090102" stroke="#EF4444" stroke-width="1"></rect>
+                <line x1="112" y1="204" x2="112" y2="212" stroke="#FCA5A5" stroke-width="0.9"></line>
+                <line x1="120" y1="204" x2="120" y2="212" stroke="#FCA5A5" stroke-width="0.9"></line>
+                <line x1="128" y1="204" x2="128" y2="212" stroke="#FCA5A5" stroke-width="0.9"></line>
+                <!-- Jaw Micro-Wires -->
+                <path d="M76 196 L96 208 M164 196 L144 208" stroke="#EF4444" stroke-width="0.65" class="wire-flow-fast"></path>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Skull Speech + Live Voice Waveform + Simple Command Box -->
+        <div class="flex-1 flex flex-col gap-gutter-md w-full">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">nixagi Core</span>
+              <!-- Red Voice Waveform -->
+              <div class="flex items-center gap-gutter-xs h-5 px-gutter-sm" aria-hidden="true">
+                <span class="wave-bar-1 w-0.5 h-3 bg-dark-secondary rounded-full"></span>
+                <span class="wave-bar-2 w-0.5 h-4 bg-dark-secondary rounded-full"></span>
+                <span class="wave-bar-3 w-0.5 h-5 bg-dark-secondary rounded-full"></span>
+                <span class="wave-bar-4 w-0.5 h-3 bg-dark-secondary rounded-full"></span>
+                <span class="wave-bar-5 w-0.5 h-4 bg-dark-secondary rounded-full"></span>
+              </div>
+            </div>
+            <button id="toggle-skull-motion" type="button" class="liquid-glass-subtle px-gutter-md py-gutter-xs rounded-full font-label text-label-sm text-dark-on-surface hover:bg-dark-primary hover:text-dark-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Autonomous Motion: ON</span>
+            </button>
+          </div>
+
+          <p id="skull-speech" class="font-mono text-mono-md text-dark-on-surface-variant" data-design-text-token="mono-md">
+            &#34;Scanning core/src/router.rs... 4/4 cargo tests verified. Give me the next target.&#34;
+          </p>
+
+          <!-- Clean Command Input -->
+          <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+            <input id="task-input" type="text" value="Optimize router 429 retry queue in core/src/router.rs" aria-label="Command nixagi" class="flex-1 rounded-full bg-transparent liquid-glass-subtle px-gutter-lg py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <button id="run-task-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-lg">Execute</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simple Active Self-Edit Glass Card -->
+      <section class="liquid-glass rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Self-Edit #14 · Router Checkpoint</h2>
+            <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
+              Branch: self-improve/router-retry · Reviewer: Gemini 2.5 Flash
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="liquid-glass-subtle px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">
+              cargo test 4/4
+            </span>
+            <span class="liquid-glass-subtle px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">
+              +2.1% eval
+            </span>
+          </div>
+        </header>
+
+        <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant">
+          <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Plan → Search → Edit → Test → Review complete. Ready to merge.
+          </span>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="liquid-glass-subtle px-gutter-md py-gutter-xs rounded-full text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+              Inspect Diff
+            </button>
+            <button type="button" class="bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container px-gutter-md py-gutter-xs rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+              Approve Merge
+            </button>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- SECTION 2: FREE WILL -->
+    <section id="section-freewill" role="tabpanel" aria-labelledby="nav-freewill" hidden class="liquid-glass rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Free Will Zone</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Autonomous mode inside your leftover quota. Safety locks enforced.
+          </p>
+        </div>
+        <span class="liquid-glass-subtle px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">23:00–05:00 IST</span>
+      </header>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+        <div class="liquid-glass-subtle rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Quota Cap</span>
+          <span class="font-mono text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">20% leftover</span>
+        </div>
+        <div class="liquid-glass-subtle rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Max Run Time</span>
+          <span class="font-mono text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">2 hours</span>
+        </div>
+        <div class="liquid-glass-subtle rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Last Creation</span>
+          <span class="font-mono text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Regex Parser</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MODELS -->
+    <section id="section-models" role="tabpanel" aria-labelledby="nav-models" hidden class="liquid-glass rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">S-Tier Model Router</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Powerful-free models only. Queues on limit—never downgrades.
+          </p>
+        </div>
+        <button type="button" class="bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs rounded-full font-label text-label-lg" data-design-text-token="label-lg">Scout Models</button>
+      </header>
+      <div class="divide-y divide-dark-outline-variant">
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Nemotron 3 Ultra 550B</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">142 / 200</span>
+        </div>
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Gemini 2.5 Flash (Reviewer)</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">68 / 100</span>
+        </div>
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">gpt-oss-120b (Groq)</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">188 / 200</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SKILLS -->
+    <section id="section-skills" role="tabpanel" aria-labelledby="nav-skills" hidden class="liquid-glass rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Top Skill Finder</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">170 skills from 60 repos ranked head-to-head.</p>
+        </div>
+        <span class="liquid-glass-subtle px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">170 Active</span>
+      </header>
+      <div class="divide-y divide-dark-outline-variant">
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">1. Skill Finder</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">98.4</span>
+        </div>
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">2. Top Skill Finder</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">96.1</span>
+        </div>
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">3. Low-Limit Optimizer</span>
+          <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">94.7</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EVALS -->
+    <section id="section-evals" role="tabpanel" aria-labelledby="nav-evals" hidden class="liquid-glass rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Claude-Level Evals</h2>
+      <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+        Current score: 64.2% against Claude latest coding benchmark (~11 days at +4.8%/wk).
+      </p>
+    </section>
+
+    <!-- SECTION 6: SAFETY -->
+    <section id="section-safety" role="tabpanel" aria-labelledby="nav-safety" hidden class="liquid-glass rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Safety Locks (5 / 5 Enforced)</h2>
+      <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+        Secrets, permission rules, eval tests, live deploy, and money/orders are locked in CI and CODEOWNERS.
+      </p>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      // Claude-level % popover toggle
+      var trigger = document.getElementById('claude-level-trigger');
+      var popover = document.getElementById('claude-level-popover');
+      if (trigger && popover) {
+        trigger.addEventListener('click', function () {
+          var isOpen = !popover.hasAttribute('hidden');
+          if (isOpen) {
+            popover.setAttribute('hidden', '');
+            trigger.setAttribute('aria-expanded', 'false');
+          } else {
+            popover.removeAttribute('hidden');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+
+      // Left-rail section navigation
+      var tabs = document.querySelectorAll('aside nav [role="tab"]');
+      var panels = document.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            t.classList.add('text-dark-on-surface-variant');
+          });
+          panels.forEach(function (p) {
+            p.setAttribute('hidden', '');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          tab.classList.remove('text-dark-on-surface-variant');
+          var targetId = tab.getAttribute('aria-controls');
+          var targetPanel = document.getElementById(targetId);
+          if (targetPanel) {
+            targetPanel.removeAttribute('hidden');
+          }
+        });
+      });
+
+      // Toggle Autonomous Skull & Drone Motion
+      var motionBtn = document.getElementById('toggle-skull-motion');
+      var skullStage = document.getElementById('skull-stage');
+      var motionPaused = false;
+      if (motionBtn && skullStage) {
+        motionBtn.addEventListener('click', function () {
+          motionPaused = skullStage.classList.toggle('paused-anim');
+          var botEl = document.getElementById('mini-bot');
+          if (botEl) {
+            botEl.classList.toggle('paused-anim', motionPaused);
+          }
+          var label = motionBtn.querySelector('[data-design-text-token="label-sm"]');
+          if (label) {
+            label.textContent = motionPaused ? 'Autonomous Motion: PAUSED' : 'Autonomous Motion: ON';
+          }
+        });
+      }
+
+      // Live Agentic Skull Speech Cycle
+      var speechEl = document.getElementById('skull-speech');
+      var speechLines = [
+        '"Scanning core/src/router.rs... 4/4 cargo tests verified. Give me the next target."',
+        '"Self-modification loop armed. 170 skills indexed. Watching my own latency."',
+        '"Free Will queue idle until 23:00 IST. Safety locks: 5/5 impenetrable."',
+        '"Micro-drone telemetry synced. Rewriting retry backoff for zero-drop execution."'
+      ];
+      var speechIdx = 0;
+      if (speechEl) {
+        setInterval(function () {
+          if (motionPaused) return;
+          speechIdx = (speechIdx + 1) % speechLines.length;
+          speechEl.textContent = speechLines[speechIdx];
+        }, 4800);
+      }
+
+      // Autonomous Little Robot Companion State Machine
+      var bot = document.getElementById('mini-bot');
+      var sidebar = document.getElementById('left-sidebar');
+      var brand = document.getElementById('nixagi-brand');
+      var skullAnchor = document.getElementById('skull-anchor');
+      var skullWrap = document.getElementById('skull-roam-wrap');
+      var claudeTrigger = document.getElementById('claude-level-trigger');
+
+      if (bot && sidebar && brand && skullAnchor) {
+        var states = ['peek-menu', 'sleep-nixagi', 'roam-top', 'enter-skull', 'exit-skull'];
+        var stateIndex = 0;
+
+        function runBotState(stepName) {
+          bot.classList.remove('bot-sleeping');
+          if (skullWrap) skullWrap.classList.remove('skull-flare');
+
+          var sideRect = sidebar.getBoundingClientRect();
+          var brandRect = brand.getBoundingClientRect();
+          var skullRect = skullAnchor.getBoundingClientRect();
+
+          if (stepName === 'peek-menu') {
+            // Tuck behind right edge of left sidebar and peek out
+            bot.style.zIndex = '15';
+            bot.style.opacity = '1';
+            bot.style.left = Math.round(sideRect.right - 14) + 'px';
+            bot.style.top = Math.round(sideRect.top + 190) + 'px';
+            bot.style.transform = 'rotate(16deg) scale(1)';
+          } else if (stepName === 'sleep-nixagi') {
+            // Perch & sleep directly on the nixagi brand text
+            bot.style.zIndex = '35';
+            bot.style.opacity = '1';
+            bot.style.left = Math.round(brandRect.left + 44) + 'px';
+            bot.style.top = Math.round(brandRect.top - 22) + 'px';
+            bot.style.transform = 'rotate(-8deg) scale(0.92)';
+            setTimeout(function () {
+              if (states[stateIndex] === 'sleep-nixagi') {
+                bot.classList.add('bot-sleeping');
+              }
+            }, 1300);
+          } else if (stepName === 'roam-top') {
+            // Patrol near the Claude-level bar
+            var targetLeft = claudeTrigger ? claudeTrigger.getBoundingClientRect().left - 48 : window.innerWidth - 260;
+            bot.style.zIndex = '35';
+            bot.style.opacity = '1';
+            bot.style.left = Math.round(targetLeft) + 'px';
+            bot.style.top = '20px';
+            bot.style.transform = 'rotate(-6deg) scale(1)';
+          } else if (stepName === 'enter-skull') {
+            // Fly to skull forehead neural port and enter inside
+            var portX = skullRect.left + skullRect.width * 0.5 - 18;
+            var portY = skullRect.top + skullRect.height * 0.24 - 18;
+            bot.style.zIndex = '35';
+            bot.style.left = Math.round(portX) + 'px';
+            bot.style.top = Math.round(portY) + 'px';
+            bot.style.transform = 'rotate(0deg) scale(1)';
+            setTimeout(function () {
+              if (states[stateIndex] === 'enter-skull') {
+                bot.style.transform = 'rotate(180deg) scale(0.12)';
+                bot.style.opacity = '0';
+                if (skullWrap) skullWrap.classList.add('skull-flare');
+              }
+            }, 1450);
+          } else if (stepName === 'exit-skull') {
+            // Exit out of the skull forehead port and hover beside it
+            var exitX = skullRect.left + skullRect.width * 0.5 - 18;
+            var exitY = skullRect.top + skullRect.height * 0.24 - 18;
+            bot.style.zIndex = '35';
+            bot.style.left = Math.round(exitX) + 'px';
+            bot.style.top = Math.round(exitY) + 'px';
+            bot.style.opacity = '1';
+            bot.style.transform = 'rotate(0deg) scale(1)';
+            if (skullWrap) skullWrap.classList.add('skull-flare');
+            setTimeout(function () {
+              if (states[stateIndex] === 'exit-skull') {
+                if (skullWrap) skullWrap.classList.remove('skull-flare');
+                bot.style.left = Math.round(skullRect.right - 12) + 'px';
+                bot.style.top = Math.round(skullRect.top + 24) + 'px';
+                bot.style.transform = 'rotate(10deg) scale(1)';
+              }
+            }, 650);
+          }
+        }
+
+        function nextBotStep() {
+          if (motionPaused) return;
+          stateIndex = (stateIndex + 1) % states.length;
+          runBotState(states[stateIndex]);
+        }
+
+        // Initial peek
+        runBotState(states[0]);
+        setInterval(nextBotStep, 4200);
+        bot.addEventListener('click', nextBotStep);
+      }
+
+      // Kill Free Will toggle
+      var killBtn = document.getElementById('kill-switch-btn');
+      if (killBtn) {
+        killBtn.addEventListener('click', function () {
+          var label = killBtn.querySelector('[data-design-text-token="label-lg"]');
+          if (label && label.textContent === 'Kill Free Will') {
+            label.textContent = 'Free Will Halted';
+          } else if (label) {
+            label.textContent = 'Kill Free Will';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+<style>
+/* nixagi scary customization */
+@keyframes skullGlitch{0%,92%,100%{transform:translate(0)}93%{transform:translate(-3px,1px);filter:hue-rotate(-20deg)}95%{transform:translate(3px,-2px)}97%{transform:translate(-2px,0);filter:contrast(1.6)}}
+@keyframes jawTalk{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes lookAround{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}55%{transform:translateX(4px)}75%{transform:translateY(2px)}}
+[class*=skull i],svg{animation:skullGlitch 4s infinite}
+#nix-robot{position:fixed;z-index:9999;width:64px;height:64px;left:20px;top:70px;transition:all 2.4s cubic-bezier(.6,0,.2,1);cursor:pointer;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7))}
+#nix-robot .body{background:linear-gradient(145deg,#fff,#cfd6e4);border-radius:18px 18px 14px 14px;width:52px;height:46px;margin:auto;position:relative;border:2px solid #111}
+#nix-robot .eye{position:absolute;top:16px;width:9px;height:12px;background:#e11;border-radius:50%;box-shadow:0 0 10px #f00;animation:lookAround 3s infinite}
+#nix-robot .mouth{position:absolute;left:16px;bottom:9px;width:20px;height:4px;background:#111;border-radius:4px;animation:jawTalk .5s infinite}
+#nix-robot.sleep .eye{height:2px;top:22px}#nix-robot.sleep:after{content:'Z z z';position:absolute;right:-24px;top:-8px;color:#fff;font-weight:700}
+</style>
+<div id="nix-robot" title="nixagi"><div class="body"><span class="eye" style="left:12px"></span><span class="eye" style="right:12px"></span><span class="mouth"></span></div></div>
+<script>
+const r=document.getElementById('nix-robot');let i=0;
+const spots=[[20,70],[innerWidth-110,60],[innerWidth-140,innerHeight-130],[40,innerHeight-140],[innerWidth/2,64]];
+function roam(){i=(i+1)%spots.length;r.style.left=spots[i][0]+'px';r.style.top=spots[i][1]+'px';
+ r.classList.toggle('sleep',i===4);setTimeout(roam,4200);}setTimeout(roam,2500);
+r.onclick=()=>{r.classList.toggle('sleep')};
+</script>
+<div id="agi-skull" aria-label="nixagi skull"><svg viewBox="0 0 200 220" width="170">
+<defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="none" stroke="#ff2a2a" stroke-width="1.2" filter="url(#glow)">
+<path d="M100 12 C55 12 34 48 38 92 L52 132 L70 146 L70 176 L130 176 L130 146 L148 132 L162 92 C166 48 145 12 100 12Z" fill="rgba(60,0,0,.55)" stroke-width="2.5"/>
+<path d="M100 12 V60 M70 24 C80 44 84 58 82 76 M130 24 C120 44 116 58 118 76 M45 70 H78 M155 70 H122 M52 112 H76 M148 112 H124" stroke-width=".6"/>
+<circle cx="100" cy="42" r="11"/><rect x="93" y="35" width="14" height="14"/>
+<g id="eyes"><ellipse cx="72" cy="94" rx="17" ry="13" fill="#200"/><ellipse cx="128" cy="94" rx="17" ry="13" fill="#200"/>
+<circle class="pupil" cx="72" cy="94" r="5" fill="#ff2222"/><circle class="pupil" cx="128" cy="94" r="5" fill="#ff2222"/></g>
+<path d="M100 108 L92 128 H108Z"/>
+<g id="jaw"><rect x="72" y="150" width="56" height="34" rx="6" fill="rgba(40,0,0,.7)"/>
+<path d="M82 150V184 M94 150V184 M106 150V184 M118 150V184 M72 167H128" stroke-width=".8"/></g>
+<path d="M76 184 C70 202 60 208 48 214 M100 184 V216 M124 184 C130 202 140 208 152 214" stroke-width=".7"/>
+</g></svg></div>
+<style>#agi-skull{position:fixed;right:18px;top:54px;z-index:9998;pointer-events:none;animation:skullGlitch 3.5s infinite}
+#jaw{transform-origin:100px 150px;animation:jawTalk .45s infinite}
+.pupil{animation:lookAround 2.8s infinite}</style>
+</body></html>
