@@ -1,0 +1,12 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Safety lock check
+        run: bash scripts/check-locks.sh
+      - name: Tests
+        run: echo "tests placeholder - Sprint 1"
