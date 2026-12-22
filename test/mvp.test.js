@@ -41,3 +41,5 @@ const {Archive}=require('../src/archive');
 test('archive best',()=>{const a=new Archive();a.save('v1',50);a.save('v2',80);assert.equal(a.best().v,'v2');});
 const ks=require('../src/killswitch');
 test('kill switch',()=>{ks.stop();assert.throws(()=>ks.guard(()=>1));ks.resume();assert.equal(ks.guard(()=>2),2);});
+const scout=require('../src/scout');
+test('scout S-tier only',()=>{const r=scout.rank([{free:true,card:false,tools:true,context:200000,evalScore:90},{free:true,card:true,tools:true,context:200000,evalScore:99}]);assert.equal(r.length,1);});
