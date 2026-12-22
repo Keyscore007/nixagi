@@ -37,3 +37,5 @@ const biz=require('../src/business');
 test('business approval first',()=>{assert.ok(biz.socialPlan().indexOf('approval')<biz.socialPlan().indexOf('post'));assert.ok(biz.ecommercePlan().includes('approval'));});
 const {Audit}=require('../src/audit');
 test('audit',()=>{const a=new Audit();a.add('merge','x');assert.equal(a.log.length,1);});
+const {Archive}=require('../src/archive');
+test('archive best',()=>{const a=new Archive();a.save('v1',50);a.save('v2',80);assert.equal(a.best().v,'v2');});
