@@ -56,3 +56,5 @@ const settings=require('../src/settings');
 test('settings idle wake',()=>{assert.equal(settings.merge().idleWakeHours,4.5);assert.equal(settings.merge().freeWillLimit,null);});
 const {Journal}=require('../src/journal');
 test('journal',()=>{const j=new Journal();j.write('learned drawing');assert.equal(j.today().length,1);});
+const ensemble=require('../src/ensemble');
+test('ensemble big task',()=>{assert.equal(ensemble.plan('build website').mode,'multi-brain');assert.equal(ensemble.plan('fix typo').mode,'single');});
