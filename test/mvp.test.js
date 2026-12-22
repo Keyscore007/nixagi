@@ -48,3 +48,5 @@ test('failures lesson',()=>{const f=new Failures();f.log('x','timeout');assert.o
 const db=require('../src/db');
 test('db queues without keys',async()=>{const r=await db.insert('lessons',{x:1},{});assert.equal(r.queued,true);});
 test('freewill wakes after idle',()=>{const fw=require('../src/freewill');assert.equal(fw.shouldWake(0,5*3600*1000),true);assert.equal(fw.shouldWake(0,3600*1000),false);});
+const {Gallery}=require('../src/gallery');
+test('gallery',()=>{const g=new Gallery();g.add('improve router','+x');assert.equal(g.list().length,1);});
