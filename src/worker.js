@@ -3,8 +3,9 @@ const {Router}=require('./router');
 async function fetchTimeout(url,opts,ms=60000){const c=new AbortController();const id=setTimeout(()=>c.abort(),ms);
  try{return await fetch(url,{...opts,signal:c.signal});}finally{clearTimeout(id);}}
 async function callModel(m,job){ console.log('trying',m.provider,m.model);
-  if(m.provider==='openrouter'||m.provider==='groq'){
-    const url=m.provider==='groq'?'https://api.groq.com/openai/v1/chat/completions':'https://openrouter.ai/api/v1/chat/completions';
+  const OA={openrouter:'https://openrouter.ai/api/v1/chat/completions',groq:'https://api.groq.com/openai/v1/chat/completions',nvidia:'https://integrate.api.nvidia.com/v1/chat/completions',mistral:'https://api.mistral.ai/v1/chat/completions',sambanova:'https://api.sambanova.ai/v1/chat/completions',zai:'https://api.z.ai/api/paas/v4/chat/completions',cohere:'https://api.cohere.com/v2/chat'};
+  if(OA[m.provider]){
+    const url=OA[m.provider];
     const r=await fetchTimeout(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env[m.env]},
       body:JSON.stringify({model:m.model,messages:[{role:'user',content:job.prompt||job.task||''}]})});
     if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));

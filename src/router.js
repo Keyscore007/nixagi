@@ -3,6 +3,9 @@ const CHAIN = [
   {provider:'openrouter', model:'nvidia/nemotron-3-ultra-550b-a55b:free', env:'OPENROUTER_API_KEY'},
   {provider:'groq', model:'openai/gpt-oss-120b', env:'GROQ_API_KEY'},
   {provider:'openrouter', model:'recursive/flint-v1.1:free', env:'OPENROUTER_API_KEY'},
+  {provider:'nvidia', model:'nvidia/nemotron-3-ultra-550b-a55b', env:'NVIDIA_API_KEY'},
+  {provider:'zai', model:'glm-4.7-flash', env:'ZAI_API_KEY'},
+  {provider:'mistral', model:'mistral-large-latest', env:'MISTRAL_API_KEY'},
   {provider:'gemini', model:'gemini-2.5-flash', env:'GEMINI_API_KEY'},
 ];
 class Router {
