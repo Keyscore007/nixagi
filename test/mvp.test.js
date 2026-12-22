@@ -23,3 +23,5 @@ assert.equal(sf.safe({licenseOk:1,sandboxPass:1,free:1}),true);});
 const si=require('../src/selfimprove');const {FreeWill}=require('../src/freewill');
 test('selfimprove+freewill',()=>{assert.equal(si.decide(50,60,true).action,'merge');assert.equal(si.decide(50,60,false).action,'rollback');
 assert.equal(si.canEdit('docs/SAFETY_LOCKS.md'),false);const f=new FreeWill(1);assert.equal(f.log('game').ok,true);assert.equal(f.log('more').ok,false);});
+const {Quota}=require('../src/quota');
+test('quota',()=>{const q=new Quota({groq:1});assert.equal(q.use('groq'),true);assert.equal(q.use('groq'),false);});
