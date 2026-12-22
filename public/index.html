@@ -267,7 +267,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       100% { opacity: 0; transform: translate(7px, -11px) scale(1.1); }
     }
 
-    .skull-roaming {
+    .skull-roaming {filter:drop-shadow(0 18px 28px rgba(239,68,68,.45)) contrast(1.15);transform-style:preserve-3d;
       animation: skull-autonomous-roam 6.5s ease-in-out infinite;
       transform-origin: center;
       transition: filter 0.4s ease;
@@ -322,8 +322,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       position: fixed;
       left: 244px;
       top: 120px;
-      width: 36px;
-      height: 40px;
+      width: 76px;
+      height: 84px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.65));
       z-index: 15;
       cursor: pointer;
       transition:
@@ -374,12 +374,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <path d="M8 22 L4 25 L6 28" fill="none" stroke="#A3A3AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M32 22 L36 25 L34 28" fill="none" stroke="#A3A3AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
         <!-- Domed Cyber Body -->
-        <rect x="9" y="8" width="22" height="22" rx="8" fill="#101014" stroke="#E4E4E7" stroke-width="1.4"></rect>
+        <rect x="9" y="8" width="22" height="22" rx="8" fill="#f7f8ff" stroke="#ffffff" stroke-width="1.4"></rect>
         <!-- Visor -->
-        <rect x="12" y="13" width="16" height="8" rx="4" fill="#050507" stroke="#71717A" stroke-width="0.8"></rect>
+        <rect x="12" y="13" width="16" height="8" rx="4" fill="#0b1020" stroke="#dbeafe" stroke-width="0.8"></rect>
         <g class="bot-visor">
-          <circle cx="16.5" cy="17" r="1.8" fill="#EF4444"></circle>
-          <circle cx="23.5" cy="17" r="1.8" fill="#EF4444"></circle>
+          <circle cx="16.5" cy="17" r="2.2" fill="#00f6ff"></circle>
+          <circle cx="23.5" cy="17" r="2.2" fill="#00f6ff"></circle>
           <line x1="18.5" y1="17" x2="21.5" y2="17" stroke="#FCA5A5" stroke-width="0.8"></line>
         </g>
         <!-- Micro-Chassis Vent -->
@@ -447,7 +447,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-lg">Kill Free Will</span>
         </button>
         <div class="flex items-center justify-between px-gutter-sm">
-          <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Rust v0.4.2</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Rust core + Web</span>
           <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">5/5 Locks</span>
         </div>
       </div>
@@ -468,11 +468,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button id="claude-level-trigger" type="button" aria-expanded="false" aria-controls="claude-level-popover" class="liquid-glass rounded-full px-gutter-md py-gutter-xs flex items-center gap-gutter-md hover:border-dark-primary transition-all duration-state-change ease-state-change">
           <div class="flex items-center gap-gutter-sm">
             <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Claude-level</span>
-            <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">64.2%</span>
+            <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">Measuring</span>
             <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">~11d</span>
           </div>
           <div class="w-24 h-1.5 rounded-full bg-dark-surface-container-highest overflow-hidden">
-            <div class="h-full bg-dark-primary rounded-full" style="width: 64.2%;"></div>
+            <div class="h-full bg-dark-primary rounded-full" style="width: 0%;"></div>
           </div>
           <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
         </button>
@@ -480,7 +480,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="claude-level-popover" hidden class="liquid-glass absolute right-0 mt-gutter-sm w-72 rounded-md p-gutter-md z-40 flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Claude Benchmark</span>
-            <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">+4.8% / wk</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">ETA after evals</span>
           </div>
           <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
             Next autonomous practice: 12 Rust borrow drills at 23:00 IST.
@@ -526,7 +526,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </g>
 
               <!-- Outer Cybernetic Cranium Shell -->
-              <path d="M120 18 C64 18 36 56 36 106 C36 132 46 150 56 164 L64 188 L176 188 L184 164 C194 150 204 132 204 106 C204 56 176 18 120 18 Z" fill="url(#skull-core-glow)" stroke="#EF4444" stroke-width="2.6"></path>
+              <path d="M120 18 C64 18 36 56 36 106 C36 132 46 150 56 164 L64 188 L176 188 L184 164 C194 150 204 132 204 106 C204 56 176 18 120 18 Z" fill="url(#skull-core-glow)" stroke="#EF4444" stroke-width="3.2"></path>
 
               <!-- Secondary Recessed Cranial Sub-Frame -->
               <path d="M120 24 C72 24 44 58 44 104 C44 126 52 142 62 154 L70 176 L170 176 L178 154 C188 142 196 126 196 104 C196 58 168 24 120 24 Z" fill="none" stroke="#7F1D1D" stroke-width="1"></path>
@@ -622,7 +622,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <line x1="68" y1="168" x2="72" y2="190" stroke="#7F1D1D" stroke-width="2.5"></line>
               <line x1="172" y1="168" x2="168" y2="190" stroke="#7F1D1D" stroke-width="2.5"></line>
 
-              <!-- Articulated Talking Robotic Jaw -->
+              <g fill="none" stroke="#ff6b6b" stroke-width="0.55" opacity="0.9">
+<path d="M120 20 V78 M82 30 C96 52 100 66 98 86 M158 30 C144 52 140 66 142 86 M48 82 H88 M192 82 H152 M58 138 H92 M182 138 H148"/>
+<path d="M70 188 C64 214 52 226 38 236 M120 188 V244 M170 188 C176 214 188 226 202 236" stroke="#ef4444"/>
+</g><!-- Articulated Talking Robotic Jaw -->
               <g class="skull-jaw-talking">
                 <path d="M68 184 L78 220 L162 220 L172 184 L158 184 L152 198 L88 198 L82 184 Z" fill="#180407" stroke="#EF4444" stroke-width="2.2"></path>
                 <!-- Lower Teeth -->
@@ -667,12 +670,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <p id="skull-speech" class="font-mono text-mono-md text-dark-on-surface-variant" data-design-text-token="mono-md">
-            &#34;Scanning core/src/router.rs... 4/4 cargo tests verified. Give me the next target.&#34;
+            &#34;10 brains online. Rust core ready. Give me the next target.&#34;
           </p>
 
           <!-- Clean Command Input -->
           <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
-            <input id="task-input" type="text" value="Optimize router 429 retry queue in core/src/router.rs" aria-label="Command nixagi" class="flex-1 rounded-full bg-transparent liquid-glass-subtle px-gutter-lg py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <input id="task-input" type="text" value="Give nixagi a coding task…" aria-label="Command nixagi" class="flex-1 rounded-full bg-transparent liquid-glass-subtle px-gutter-lg py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
             <button id="run-task-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
               <span data-design-text-token="label-lg">Execute</span>
@@ -685,7 +688,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="liquid-glass rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
         <header class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div>
-            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Self-Edit #14 · Router Checkpoint</h2>
+            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Backend Ready · Self-Improve + Free Will</h2>
             <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
               Branch: self-improve/router-retry · Reviewer: Gemini 2.5 Flash
             </p>
@@ -730,7 +733,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
         <div class="liquid-glass-subtle rounded-md p-gutter-md flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Quota Cap</span>
-          <span class="font-mono text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">20% leftover</span>
+          <span class="font-mono text-headline-md text-dark-on-surface tabular-nums" data-design-text-token="headline-md">Limit: Founder set karega</span>
         </div>
         <div class="liquid-glass-subtle rounded-md p-gutter-md flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Max Run Time</span>
@@ -777,7 +780,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Top Skill Finder</h2>
           <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">170 skills from 60 repos ranked head-to-head.</p>
         </div>
-        <span class="liquid-glass-subtle px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">170 Active</span>
+        <span class="liquid-glass-subtle px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">170 Catalogued</span>
       </header>
       <div class="divide-y divide-dark-outline-variant">
         <div class="py-gutter-sm flex items-center justify-between">
@@ -799,7 +802,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section id="section-evals" role="tabpanel" aria-labelledby="nav-evals" hidden class="liquid-glass rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
       <h2 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">Claude-Level Evals</h2>
       <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
-        Current score: 64.2% against Claude latest coding benchmark (~11 days at +4.8%/wk).
+        Current score: 18% against Claude latest coding benchmark (~11 days at +4.8%/wk).
       </p>
     </section>
 
@@ -878,7 +881,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Live Agentic Skull Speech Cycle
       var speechEl = document.getElementById('skull-speech');
       var speechLines = [
-        '"Scanning core/src/router.rs... 4/4 cargo tests verified. Give me the next target."',
+        '"10 brains online. Rust core ready. Give me the next target."',
         '"Self-modification loop armed. 170 skills indexed. Watching my own latency."',
         '"Free Will queue idle until 23:00 IST. Safety locks: 5/5 impenetrable."',
         '"Micro-drone telemetry synced. Rewriting retry backoff for zero-drop execution."'
@@ -1004,40 +1007,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 
-<style>
-/* nixagi scary customization */
-@keyframes skullGlitch{0%,92%,100%{transform:translate(0)}93%{transform:translate(-3px,1px);filter:hue-rotate(-20deg)}95%{transform:translate(3px,-2px)}97%{transform:translate(-2px,0);filter:contrast(1.6)}}
-@keyframes jawTalk{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-@keyframes lookAround{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}55%{transform:translateX(4px)}75%{transform:translateY(2px)}}
-[class*=skull i],svg{animation:skullGlitch 4s infinite}
-#nix-robot{position:fixed;z-index:9999;width:64px;height:64px;left:20px;top:70px;transition:all 2.4s cubic-bezier(.6,0,.2,1);cursor:pointer;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7))}
-#nix-robot .body{background:linear-gradient(145deg,#fff,#cfd6e4);border-radius:18px 18px 14px 14px;width:52px;height:46px;margin:auto;position:relative;border:2px solid #111}
-#nix-robot .eye{position:absolute;top:16px;width:9px;height:12px;background:#e11;border-radius:50%;box-shadow:0 0 10px #f00;animation:lookAround 3s infinite}
-#nix-robot .mouth{position:absolute;left:16px;bottom:9px;width:20px;height:4px;background:#111;border-radius:4px;animation:jawTalk .5s infinite}
-#nix-robot.sleep .eye{height:2px;top:22px}#nix-robot.sleep:after{content:'Z z z';position:absolute;right:-24px;top:-8px;color:#fff;font-weight:700}
-</style>
-<div id="nix-robot" title="nixagi"><div class="body"><span class="eye" style="left:12px"></span><span class="eye" style="right:12px"></span><span class="mouth"></span></div></div>
-<script>
-const r=document.getElementById('nix-robot');let i=0;
-const spots=[[20,70],[innerWidth-110,60],[innerWidth-140,innerHeight-130],[40,innerHeight-140],[innerWidth/2,64]];
-function roam(){i=(i+1)%spots.length;r.style.left=spots[i][0]+'px';r.style.top=spots[i][1]+'px';
- r.classList.toggle('sleep',i===4);setTimeout(roam,4200);}setTimeout(roam,2500);
-r.onclick=()=>{r.classList.toggle('sleep')};
-</script>
-<div id="agi-skull" aria-label="nixagi skull"><svg viewBox="0 0 200 220" width="170">
-<defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<g fill="none" stroke="#ff2a2a" stroke-width="1.2" filter="url(#glow)">
-<path d="M100 12 C55 12 34 48 38 92 L52 132 L70 146 L70 176 L130 176 L130 146 L148 132 L162 92 C166 48 145 12 100 12Z" fill="rgba(60,0,0,.55)" stroke-width="2.5"/>
-<path d="M100 12 V60 M70 24 C80 44 84 58 82 76 M130 24 C120 44 116 58 118 76 M45 70 H78 M155 70 H122 M52 112 H76 M148 112 H124" stroke-width=".6"/>
-<circle cx="100" cy="42" r="11"/><rect x="93" y="35" width="14" height="14"/>
-<g id="eyes"><ellipse cx="72" cy="94" rx="17" ry="13" fill="#200"/><ellipse cx="128" cy="94" rx="17" ry="13" fill="#200"/>
-<circle class="pupil" cx="72" cy="94" r="5" fill="#ff2222"/><circle class="pupil" cx="128" cy="94" r="5" fill="#ff2222"/></g>
-<path d="M100 108 L92 128 H108Z"/>
-<g id="jaw"><rect x="72" y="150" width="56" height="34" rx="6" fill="rgba(40,0,0,.7)"/>
-<path d="M82 150V184 M94 150V184 M106 150V184 M118 150V184 M72 167H128" stroke-width=".8"/></g>
-<path d="M76 184 C70 202 60 208 48 214 M100 184 V216 M124 184 C130 202 140 208 152 214" stroke-width=".7"/>
-</g></svg></div>
-<style>#agi-skull{position:fixed;right:18px;top:54px;z-index:9998;pointer-events:none;animation:skullGlitch 3.5s infinite}
-#jaw{transform-origin:100px 150px;animation:jawTalk .45s infinite}
-.pupil{animation:lookAround 2.8s infinite}</style>
 </body></html>
