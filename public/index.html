@@ -992,7 +992,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const summary = uploadedFiles.length ? `${val ? val + ' ' : ''}[Files: ${uploadedFiles.join(', ')}]` : val;
       appendMessage('Founder', summary);
       appendMessage('nixagi', 'Working...');
-      fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:summary})})
         .then(r=>r.json()).then(j=>appendMessage('nixagi', j.output||j.error||'No reply'))
         .catch(()=>appendMessage('nixagi','Connection error, try again'));
       input.value = '';
