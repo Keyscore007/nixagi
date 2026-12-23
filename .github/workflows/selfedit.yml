@@ -1,0 +1,30 @@
+name: selfedit
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Self-edit task'
+        required: true
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  selfedit:
+    runs-on: ubuntu-latest
+    environment: founder-approval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm test
+      - name: Open PR, never auto-merge
+        env:
+          TASK_INPUT: ${{ inputs.task }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git checkout -b "selfedit/$(date +%s)"
+          echo "$TASK_INPUT" >> docs/SELFEDIT_LOG.md
+          git add docs/SELFEDIT_LOG.md
+          git -c user.name=nixagi -c user.email=nixagi@users.noreply.github.com commit -m "selfedit proposal"
+          git push origin HEAD
+          gh pr create --title "Self-edit proposal" --body "Sandbox self-edit. Founder approval required. Never auto-merge."
