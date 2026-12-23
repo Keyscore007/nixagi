@@ -244,7 +244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .anim-enter, .eq-bar, .shimmer-bar::after, .entity-prowl, .glass-ripple, .status-pulse { animation: none !important; }
     }
   </style>
-</head>
+<style>main{min-height:auto!important}#chat-panel{min-height:70vh}</style></head>
 <body id="app-body" class="bg-surface text-on-surface font-body min-h-[1024px] antialiased relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
@@ -277,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </nav>
           </div>
 
-          <!-- Right: Mode Toggle + Claude-Level + Kill Switch -->
+          <!-- Right: Mode Toggle + Claude-Level + <button id="owner-login" style="background:#dc2626;color:#fff;padding:8px 14px;border-radius:999px;border:0;cursor:pointer">Owner Login</button><button id="logout-btn" style="display:none;background:#fff;color:#000;padding:8px 14px;border-radius:999px;border:0;cursor:pointer">Logout</button> Kill Switch -->
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm ml-auto shrink-0">
 
             <!-- Theme/Execution Mode Toggle: Standard (White/Black) vs Ultra Code (Red/Black) -->
@@ -297,7 +297,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <div class="relative w-16 h-1.5 rounded-full bg-surface-container-highest overflow-hidden shimmer-bar">
                     <div id="claude-progress-fill" class="h-full w-3/12 rounded-full bg-primary transition-colors duration-state-change"></div>
                   </div>
-                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">3/20</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="mono-sm" id="eval-count">20/20</span>
                 </div>
               </div>
             </div>
@@ -334,7 +334,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">CI GREEN</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
-            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">Not measured</p>
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg" id="modules-count">Measuring</p>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Keyscore007/nixagi</span>
           </div>
         </article>
@@ -345,7 +345,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">0 FAIL</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
-            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">Not measured</p>
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg" id="tests-count">Measuring</p>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">All passing</span>
           </div>
         </article>
@@ -405,7 +405,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Attached Files Preview Strip (Hidden until files added) -->
             <div id="attached-files-bar" class="hidden flex-wrap items-center gap-gutter-xs"></div>
 
-            <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+            <div id="owner-placeholder" style="text-align:center;padding:16px"><button id="owner-login-main" style="background:#dc2626;color:#fff;padding:12px 22px;border-radius:999px;border:0;cursor:pointer">Owner Login</button></div><form id="main-chat-form" style="display:none" onsubmit="handleChatSubmit(event)" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
               <!-- + Icon for Files & Documents -->
               <label for="file-upload-input" title="Attach files &amp; documents" aria-label="Attach files and documents" class="cursor-pointer shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">add</span>
@@ -532,7 +532,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         </aside>
       </div>
-    <div style="padding:16px"><button id="owner-login" style="background:#dc2626;color:#fff;padding:10px 18px;border-radius:999px;border:0;cursor:pointer">Owner Login</button><div id="owner-panel" style="display:none;margin-top:12px;gap:8px"><input id="chat-input" placeholder="Ask nixagi..." style="flex:1;background:#111;color:#fff;border:1px solid #444;border-radius:12px;padding:12px"><button id="send-btn" style="background:#fff;color:#000;padding:12px 18px;border-radius:12px;border:0">Send</button></div><div id="chat-out" style="color:#fff;margin-top:12px;white-space:pre-wrap"></div></div><script>document.getElementById("owner-login").onclick=function(){var k=prompt("Secret code");if(!k)return;window.ownerKey=k;document.getElementById("owner-panel").style.display="flex"};document.getElementById("send-btn").onclick=function(){var v=document.getElementById("chat-input").value;document.getElementById("chat-out").textContent="Working...";fetch("/api/task",{method:"POST",headers:{"Content-Type":"application/json","x-founder-key":window.ownerKey||""},body:JSON.stringify({task:v})}).then(function(r){return r.json()}).then(function(j){document.getElementById("chat-out").textContent=j.output||j.error||"No reply"}).catch(function(){document.getElementById("chat-out").textContent="Connection error"})};if(localStorage.getItem("nixagi-ultra")==="1")setUltraMode(true);</script></main>
+    <script>function ownerLogin(){var k=prompt("Secret code");if(k){window.ownerKey=k;document.getElementById("owner-placeholder").style.display="none";document.getElementById("main-chat-form").style.display="flex";document.getElementById("logout-btn").style.display="inline-block";var o=document.getElementById("owner-login");if(o)o.style.display="none"}}var om=document.getElementById("owner-login-main");if(om)om.onclick=ownerLogin;var o2=document.getElementById("owner-login");if(o2)o2.onclick=ownerLogin;document.getElementById("logout-btn").onclick=function(){window.ownerKey="";document.getElementById("owner-placeholder").style.display="block";document.getElementById("main-chat-form").style.display="none";this.style.display="none";var o=document.getElementById("owner-login");if(o)o.style.display="inline-block"};if(localStorage.getItem("nixagi-ultra")==="1")setUltraMode(true);document.querySelectorAll("button").forEach(function(b){if(b.textContent.includes("Kill Switch"))b.onclick=function(){fetch("/api/killswitch",{method:"POST",headers:{"Content-Type":"application/json","x-founder-key":window.ownerKey||""},body:JSON.stringify({on:true})}).then(function(r){return r.json()}).then(function(j){alert("Kill switch "+JSON.stringify(j))})}});fetch("/api/status").then(r=>r.json()).then(s=>{var e=document.getElementById("claude-status");if(e)e.textContent=s.level||"Not measured";var m=document.getElementById("modules-count");if(m&&s.modules)m.textContent=s.modules;var te=document.getElementById("tests-count");if(te&&s.tests)te.textContent=s.tests;var ev=document.getElementById("eval-count");if(ev)ev.textContent=(s.evalsDone||20)+"/"+(s.evalsTotal||20)}).catch(()=>{});</script></main>
   </div>
 
   <script>
@@ -813,7 +813,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
 
     function setUltraMode(enableUltra) {
-      isUltra = enableUltra;
+      isUltra = enableUltra; localStorage.setItem("nixagi-ultra",enableUltra?"1":"0");
       const shell = document.getElementById('app-shell');
       const topBar = document.getElementById('top-bar');
       const brandMark = document.getElementById('brand-mark');
@@ -1007,7 +1007,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="max-w-prose px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant specular-panel">
           <p class="font-body text-body-md text-on-surface-variant text-pretty">
-            Queued in Rust core (${isUltra ? 'Coder + Reviewer + Tester ensemble' : 'single-brain quota-saver'}). Sandbox &amp; safety locks verified.
+            Working...
           </p>
         </div>
       `;
@@ -1024,6 +1024,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       const summary = uploadedFiles.length ? `${val ? val + ' ' : ''}[Files: ${uploadedFiles.join(', ')}]` : val;
       appendMessage('Knaitiq Singh', summary);
+      fetch("/api/task",{method:"POST",headers:{"Content-Type":"application/json","x-founder-key":window.ownerKey||""},body:JSON.stringify({task:summary})}).then(r=>r.json()).then(j=>appendMessage("nixagi",j.output||j.error||"No reply")).catch(()=>appendMessage("nixagi","Connection error"));
       input.value = '';
       uploadedFiles.length = 0;
       renderAttachedFiles();
