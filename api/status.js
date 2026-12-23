@@ -1,9 +1,8 @@
+const fs=require('fs'),path=require('path');
 module.exports=async(req,res)=>{
- const out={ok:true,brains:10,modules:92,tests:55,level:'Measuring',evalsDone:3,evalsTotal:20,
-  keys:{openrouter:!!process.env.OPENROUTER_API_KEY,groq:!!process.env.GROQ_API_KEY,supabase:!!process.env.SUPABASE_URL}};
- if(process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY){
-  try{const r=await fetch(process.env.SUPABASE_URL+'/rest/v1/runs?select=id&limit=100',{headers:{apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+process.env.SUPABASE_SERVICE_ROLE_KEY}});
-   out.supabaseStatus=r.status; if(r.ok)out.runs=(await r.json()).length;}catch(e){out.supabaseStatus='error'}
- }
- res.json(out);
+ let modules='Not measured',tests='Not measured';
+ try{modules=fs.readdirSync(path.join(process.cwd(),'src')).filter(f=>f.endsWith('.js')).length}catch(e){}
+ try{tests=(fs.readFileSync(path.join(process.cwd(),'test/mvp.test.js'),'utf8').match(/test\(/g)||[]).length}catch(e){}
+ res.json({ok:true,readOnly:true,modules,tests,level:'Not measured',brains:'Not measured',updatedAt:new Date().toISOString(),
+  definitions:{Ready:'key configured and health check succeeded recently',PASS:'eval or health check passed in recorded run'}});
 };
