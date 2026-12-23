@@ -283,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Theme/Execution Mode Toggle: Standard (White/Black) vs Ultra Code (Red/Black) -->
             <div class="flex items-center rounded-full bg-surface-container-low border border-outline-variant p-0.5 shrink-0" role="group" aria-label="Execution mode">
               <button id="mode-standard-btn" type="button" onclick="setUltraMode(false)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">1 Brain</button>
-              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · 3 Brains</button>
+              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · Not built</button>
             </div>
 
             <!-- Top-Right Claude-Level Pill -->
@@ -974,7 +974,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="max-w-prose px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant specular-panel">
           <p class="font-body text-body-md text-on-surface-variant text-pretty">
-            Queued in Rust core (${isUltra ? 'Coder + Reviewer + Tester ensemble' : 'single-brain quota-saver'}). Sandbox &amp; safety locks verified.
+             (${isUltra ? 'Coder + Reviewer + Tester ensemble' : 'single-brain quota-saver'}). Sandbox &amp; safety locks verified.
           </p>
         </div>
       `;
