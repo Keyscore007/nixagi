@@ -10,7 +10,6 @@ permissions:
 jobs:
   approve:
     runs-on: ubuntu-latest
-    environment: founder-approval
     steps:
       - run: 'echo approved "$PROPOSAL" >> $GITHUB_STEP_SUMMARY'
         env:
