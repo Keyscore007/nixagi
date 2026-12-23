@@ -250,7 +250,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
   <canvas id="vfx-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <div id="app-shell" class="relative z-min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
+  <div id="app-shell" class="relative z-10 min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
 
     <!-- Top Command Bar (Rounded Capsule Header) -->
     <div class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-gutter-lg pt-gutter-md">
@@ -283,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Theme/Execution Mode Toggle: Standard (White/Black) vs Ultra Code (Red/Black) -->
             <div class="flex items-center rounded-full bg-surface-container-low border border-outline-variant p-0.5 shrink-0" role="group" aria-label="Execution mode">
               <button id="mode-standard-btn" type="button" onclick="setUltraMode(false)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">1 Brain</button>
-              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · 3 Brains</button>
+              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · Not built</button>
             </div>
 
             <!-- Top-Right Claude-Level Pill -->
@@ -350,7 +350,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="kpi-card specular-panel anim-enter anim-delay-4 h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-outline hover:-translate-y-0.5 transition-transform duration-state-change">
           <header class="flex items-center justify-between gap-gutter-sm">
             <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Cloud Brains</h2>
-            <span id="brain-kpi-tag" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">LIVE PASS</span>
+            <span id="brain-kpi-tag" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
             <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums truncate" data-design-text-token="headline-lg">Keys</p>
@@ -369,7 +369,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="chat-header" class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-surface-container border-b border-outline-variant">
             <div class="flex items-center gap-gutter-sm">
               <!-- Skull Video Emblem -->
-              <span class="inline-flex items-center justify-center w-h-rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_14px_rgba(153,27,27,0.45)]">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_14px_rgba(153,27,27,0.45)]">
                 <video src="/logo.mp4" autoplay muted playsinline class="w-full h-full object-cover" aria-label="nixagi AGI skull emblem"></video>
               </span>
               <!-- Live Kinetic Equalizer Bars -->
@@ -417,25 +417,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="status-pulse w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
                 <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">OpenRouter · Nemotron 550B</span>
               </div>
-              <span id="openrouter-status" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">MAIN · PASS</span>
+              <span id="openrouter-status" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
             </div>
 
             <div class="grid grid-cols-2 gap-gutter-xs">
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container transition-all duration-state-change flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Groq · NIM</span>
-                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">READY</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
               </div>
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container transition-all duration-state-change flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">GLM · Mistral</span>
-                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">READY</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
               </div>
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container transition-all duration-state-change flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Samba · Cohere</span>
-                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">READY</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
               </div>
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container transition-all duration-state-change flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">HF · CF AI</span>
-                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">READY</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
               </div>
             </div>
 
@@ -600,7 +600,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           y: startY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          len: Math.random() * 1+ 80,
+          len: Math.random() * 110 + 80,
           life: 1,
           decay: Math.random() * 0.012 + 0.011
         });
@@ -859,7 +859,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         sendBtn.classList.remove('bg-ultra', 'text-on-ultra', 'border-ultra');
         sendBtn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
 
-        brainKpiTag.textContent = 'LIVE PASS';
+        brainKpiTag.textContent = 'Not measured';
         brainKpiTag.classList.remove('text-ultra');
         brainKpiTag.classList.add('text-on-surface');
 
@@ -974,7 +974,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="max-w-prose px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant specular-panel">
           <p class="font-body text-body-md text-on-surface-variant text-pretty">
-            Queued in Rust core (${isUltra ? 'Coder + Reviewer + Tester ensemble' : 'single-brain quota-saver'}). Sandbox &amp; safety locks verified.
+             (${isUltra ? 'Coder + Reviewer + Tester ensemble' : 'single-brain quota-saver'}). Sandbox &amp; safety locks verified.
           </p>
         </div>
       `;
@@ -1020,7 +1020,7 @@ document.querySelectorAll('video[src="/logo.mp4"]').forEach(v=>{
 </script><script>
 fetch('/api/status').then(r=>r.json()).then(s=>{
  const cs=document.getElementById('claude-status'); if(cs)cs.textContent=s.level+' '+(s.evalsDone)+'/'+s.evalsTotal;
- const chip=document.getElementById('active-brain-chip'); if(chip)chip.textContent=s.keys.openrouter?'Nemotron 550B · LIVE':'Brain key not set';
- const os=document.getElementById('openrouter-status'); if(os)os.textContent=s.keys.openrouter?'MAIN · LIVE':'MAIN · KEY PENDING';
+ const chip=document.getElementById('active-brain-chip'); if(chip)chip.textContent='Not measured';
+ const os=document.getElementById('openrouter-status'); if(os)os.textContent='Not measured';
 }).catch(()=>{});
 </script></body></html>

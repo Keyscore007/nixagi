@@ -1,13 +1,17 @@
-name: approvals
+name: Not built - approvals
 on:
   workflow_dispatch:
     inputs:
       proposal:
         description: 'Proposal to approve'
         required: true
+permissions:
+  contents: read
 jobs:
   approve:
     runs-on: ubuntu-latest
     environment: founder-approval
     steps:
-      - run: 'echo approved ${{ inputs.proposal }} >> $GITHUB_STEP_SUMMARY'
+      - run: 'echo approved "$PROPOSAL" >> $GITHUB_STEP_SUMMARY'
+        env:
+          PROPOSAL: ${{ inputs.proposal }}
