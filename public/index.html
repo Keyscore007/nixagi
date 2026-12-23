@@ -244,7 +244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .anim-enter, .eq-bar, .shimmer-bar::after, .entity-prowl, .glass-ripple, .status-pulse { animation: none !important; }
     }
   </style><style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1}</style>
-<style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1;display:flex;flex-direction:column}#chat-stream{flex:1}</style></head>
+<style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1;display:flex;flex-direction:column}#chat-stream{flex:1}</style><style>body{background:radial-gradient(900px 500px at 20% 0%,rgba(220,38,38,.28),transparent 60%),radial-gradient(800px 500px at 90% 20%,rgba(220,38,38,.16),transparent 60%),#09090b!important}#chat-panel{min-height:520px}</style></head>
 <body id="app-body" class="bg-surface text-on-surface font-body min-h-screen antialiased relative overflow-x-hidden" data-stitch-vh="min-h-screen===min-h-screen">
 
   <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
@@ -999,7 +999,7 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
       const summary = uploadedFiles.length ? `${val ? val + ' ' : ''}[Files: ${uploadedFiles.join(', ')}]` : val;
       appendMessage('Founder', summary);
       appendMessage('nixagi', 'Working...');
-        .then(r=>r.json()).then(j=>appendMessage('nixagi', j.output||j.error||'No reply'))
+      fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json','x-founder-key':window.ownerKey||''},body:JSON.stringify({task:summary})}).then(r=>r.json()).then(j=>appendMessage('nixagi', j.output||j.error||'No reply'))
         .catch(()=>appendMessage('nixagi','Connection error, try again'));
       input.value = '';
       uploadedFiles.length = 0;
