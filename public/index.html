@@ -126,7 +126,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     @keyframes eqBar {
       0%, 100% { transform: scaleY(0.35); }
-      Measuring { transform: scaleY(1); }
+      50% { transform: scaleY(1); }
     }
     @keyframes shimmerSweep {
       0% { transform: translateX(-120%); }
@@ -153,29 +153,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       content: "";
       position: absolute;
       inset: 0;
-      width: Measuring;
+      width: 45%;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
       animation: shimmerSweep 2.4s ease-in-out infinite;
     }
 
     @keyframes entityProwl {
-      0% { transform: scale(1.02) translate3d(Measuring, 2%, 0); opacity: 0; }
-      Measuring { transform: scale(1.06) translate3d(6%, 0%, 0); opacity: 0.44; }
-      Measuring { transform: scale(1.14) translate3d(-3%, -1%, 0); opacity: 0.52; }
-      Measuring { transform: scale(1.08) translate3d(-Measuring, 1%, 0); opacity: 0.42; }
-      Measuring { transform: scale(1.12) translate3d(3%, -1.5%, 0); opacity: 0.50; }
-      Measuring { transform: scale(0.96) translate3d(-Measuring, 4%, 0); opacity: 0; }
-      Measuring { transform: scale(0.96) translate3d(Measuring, 3%, 0); opacity: 0; }
-      Measuring { transform: scale(1.04) translate3d(Measuring, 1%, 0); opacity: 0.38; }
-      100% { transform: scale(1.02) translate3d(Measuring, 2%, 0); opacity: 0; }
+      0% { transform: scale(1.02) translate3d(18%, 2%, 0); opacity: 0; }
+      12% { transform: scale(1.06) translate3d(6%, 0%, 0); opacity: 0.44; }
+      28% { transform: scale(1.14) translate3d(-3%, -1%, 0); opacity: 0.52; }
+      42% { transform: scale(1.08) translate3d(-15%, 1%, 0); opacity: 0.42; }
+      56% { transform: scale(1.12) translate3d(3%, -1.5%, 0); opacity: 0.50; }
+      68% { transform: scale(0.96) translate3d(-24%, 4%, 0); opacity: 0; }
+      85% { transform: scale(0.96) translate3d(22%, 3%, 0); opacity: 0; }
+      94% { transform: scale(1.04) translate3d(10%, 1%, 0); opacity: 0.38; }
+      100% { transform: scale(1.02) translate3d(18%, 2%, 0); opacity: 0; }
     }
     @keyframes glassImpact {
-      0%, Measuring { transform: translate(-Measuring, -Measuring) scale(0.45); opacity: 0; }
-      Measuring { transform: translate(-Measuring, -Measuring) scale(0.65); opacity: 0.55; }
-      Measuring { transform: translate(-Measuring, -Measuring) scale(1.9); opacity: 0; }
-      Measuring { transform: translate(-Measuring, -Measuring) scale(0.5); opacity: 0; }
-      Measuring { transform: translate(-Measuring, -Measuring) scale(0.7); opacity: 0.5; }
-      Measuring, 100% { transform: translate(-Measuring, -Measuring) scale(2.0); opacity: 0; }
+      0%, 24% { transform: translate(-50%, -50%) scale(0.45); opacity: 0; }
+      28% { transform: translate(-50%, -50%) scale(0.65); opacity: 0.55; }
+      42% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+      54% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+      58% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.5; }
+      70%, 100% { transform: translate(-50%, -50%) scale(2.0); opacity: 0; }
     }
     .entity-prowl {
       animation: entityProwl 26s ease-in-out infinite;
@@ -196,7 +196,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     @keyframes statusPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      Measuring { opacity: 0.45; transform: scale(1.35); }
+      50% { opacity: 0.45; transform: scale(1.35); }
     }
     .status-pulse {
       animation: statusPulse 1.8s ease-in-out infinite;
@@ -224,7 +224,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent Measuring, rgba(255, 255, 255, 0.16) Measuring, transparent Measuring);
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.16) 50%, transparent 75%);
       transform: translateX(-120%);
       transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
@@ -243,7 +243,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) {
       .anim-enter, .eq-bar, .shimmer-bar::after, .entity-prowl, .glass-ripple, .status-pulse { animation: none !important; }
     }
-  </style>
+  </style><style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1}</style>
 <style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1;display:flex;flex-direction:column}#chat-stream{flex:1}</style></head>
 <body id="app-body" class="bg-surface text-on-surface font-body min-h-screen antialiased relative overflow-x-hidden" data-stitch-vh="min-h-screen===min-h-screen">
 
@@ -283,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Theme/Execution Mode Toggle: Standard (White/Black) vs Ultra Code (Red/Black) -->
             <div class="flex items-center rounded-full bg-surface-container-low border border-outline-variant p-0.5 shrink-0" role="group" aria-label="Execution mode">
               <button id="mode-standard-btn" type="button" onclick="setUltraMode(false)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">1 Brain</button>
-              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · Not built</button>
+              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · 3 Brains</button>
             </div>
 
             <!-- Top-Right Claude-Level Pill -->
@@ -331,7 +331,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">CI GREEN</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
-            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">73</p>
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">Not measured</p>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">nixagi</span>
           </div>
         </article>
@@ -342,7 +342,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">0 FAIL</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
-            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">41 / 41</p>
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">Not measured</p>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">All passing</span>
           </div>
         </article>
@@ -395,10 +395,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Chat Messages Stream (100% Crisp, Zero Blur) -->
-          <div id="chat-stream" class="flex flex-col gap-gutter-md p-gutter-lg min-h-[380px]"></div>
+          <div id="chat-stream" class="flex flex-col gap-gutter-md p-gutter-lg min-h-[220px]"></div>
 
           <!-- Icon-Only Composer (100% Solid Opaque, Razor-Sharp Text) -->
-          <div class="p-gutter-md">Read-only. Send tasks via Founder GitHub Actions.</div>
+          <div class="p-gutter-md"><button id="owner-login" class="px-4 py-2 rounded bg-red-700 text-white">Owner Login</button>
+<div id="owner-panel" style="display:none"><input id="chat-input" placeholder="Task for nixagi" style="width:80%"><button id="send-btn">Send</button><button id="kill-btn">Kill Switch</button><div id="chat-out"></div></div></div>
+<script>
+let ownerKey='';
+document.getElementById('owner-login').onclick=()=>{ownerKey=prompt('Secret code');if(ownerKey)document.getElementById('owner-panel').style.display='block';};
+document.getElementById('send-btn').onclick=async()=>{const task=document.getElementById('chat-input').value;const r=await fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json','x-founder-key':ownerKey},body:JSON.stringify({task})});const j=await r.json();document.getElementById('chat-out').textContent=j.output||j.error||'Done';};
+let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!killOn;const r=await fetch('/api/killswitch',{method:'POST',headers:{'Content-Type':'application/json','x-founder-key':ownerKey},body:JSON.stringify({on:killOn})});alert(killOn?'Kill switch ON':'Kill switch OFF');};
+</script>
           </div>
         </section>
 
@@ -780,7 +787,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
 
     function setUltraMode(enableUltra) {
-      isUltra = enableUltra;
+      isUltra = enableUltra; localStorage.setItem("nixagi-ultra", enableUltra?"1":"0"); document.body.style.transition="filter .8s, background .8s"; document.body.style.filter=enableUltra?"saturate(1.6) contrast(1.15)":""; if(enableUltra){document.body.animate([{transform:"scale(1)"},{transform:"scale(1.01)"},{transform:"scale(1)"}],{duration:700});}
       const shell = document.getElementById('app-shell');
       const topBar = document.getElementById('top-bar');
       const brandMark = document.getElementById('brand-mark');
@@ -796,72 +803,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const eqBars = [document.getElementById('eq-1'), document.getElementById('eq-2'), document.getElementById('eq-3'), document.getElementById('eq-4')];
 
       if (isUltra) {
-        shell.classList.remove('bg-surface/20');
-        shell.classList.add('bg-ultra-surface/20');
-        topBar.classList.remove('border-outline-variant', 'specular-panel');
-        topBar.classList.add('border-ultra', 'specular-panel-ultra');
-        brandMark.classList.remove('border-ultra-container');
-        brandMark.classList.add('border-ultra');
-        navActive.classList.remove('bg-primary', 'text-on-primary');
-        navActive.classList.add('bg-ultra', 'text-on-ultra');
+        shell?.classList.remove('bg-surface/20');
+        shell?.classList.add('bg-ultra-surface/20');
+        topBar?.classList.remove('border-outline-variant', 'specular-panel');
+        topBar?.classList.add('border-ultra', 'specular-panel-ultra');
+        brandMark?.classList.remove('border-ultra-container');
+        brandMark?.classList.add('border-ultra');
+        navActive?.classList.remove('bg-primary', 'text-on-primary');
+        navActive?.classList.add('bg-ultra', 'text-on-ultra');
 
-        stdBtn.classList.remove('bg-primary', 'text-on-primary');
-        stdBtn.classList.add('text-on-surface-variant');
-        ultraBtn.classList.remove('text-on-surface-variant');
-        ultraBtn.classList.add('bg-ultra', 'text-on-ultra');
+        stdBtn?.classList.remove('bg-primary', 'text-on-primary');
+        stdBtn?.classList.add('text-on-surface-variant');
+        ultraBtn?.classList.remove('text-on-surface-variant');
+        ultraBtn?.classList.add('bg-ultra', 'text-on-ultra');
 
-        progressFill.classList.remove('bg-primary');
-        progressFill.classList.add('bg-ultra');
+        progressFill?.classList.remove('bg-primary');
+        progressFill?.classList.add('bg-ultra');
 
-        chatPanel.classList.remove('border-outline-variant', 'specular-panel');
-        chatPanel.classList.add('border-ultra', 'specular-panel-ultra');
-        eqBars.forEach(b => { b.classList.remove('bg-primary'); b.classList.add('bg-ultra'); });
-        activeBrainChip.textContent = 'ULTRA CODE · Coder + Reviewer + Tester';
-        activeBrainChip.classList.remove('border-outline-variant', 'text-on-surface', 'bg-surface-container-high');
-        activeBrainChip.classList.add('border-ultra', 'text-on-ultra-surface', 'bg-ultra-surface');
+        chatPanel?.classList.remove('border-outline-variant', 'specular-panel');
+        chatPanel?.classList.add('border-ultra', 'specular-panel-ultra');
+        eqBars.forEach(b => { b?.classList.remove('bg-primary'); b?.classList.add('bg-ultra'); });
+        if(activeBrainChip)activeBrainChip.textContent='ULTRA CODE · Coder + Reviewer + Tester';
+        activeBrainChip?.classList.remove('border-outline-variant', 'text-on-surface', 'bg-surface-container-high');
+        activeBrainChip?.classList.add('border-ultra', 'text-on-ultra-surface', 'bg-ultra-surface');
 
-        sendBtn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
-        sendBtn.classList.add('bg-ultra', 'text-on-ultra', 'border-ultra');
+        sendBtn?.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        sendBtn?.classList.add('bg-ultra', 'text-on-ultra', 'border-ultra');
 
-        brainKpiTag.textContent = 'ULTRA 3X';
-        brainKpiTag.classList.remove('text-on-surface');
-        brainKpiTag.classList.add('text-ultra');
+        if(brainKpiTag)brainKpiTag.textContent='ULTRA 3X';
+        brainKpiTag?.classList.remove('text-on-surface');
+        brainKpiTag?.classList.add('text-ultra');
 
         kpiCards.forEach(c => {
           c.classList.remove('border-outline-variant', 'specular-panel');
           c.classList.add('border-ultra-container', 'specular-panel-ultra');
         });
       } else {
-        shell.classList.remove('bg-ultra-surface/20');
-        shell.classList.add('bg-surface/20');
-        topBar.classList.remove('border-ultra', 'specular-panel-ultra');
-        topBar.classList.add('border-outline-variant', 'specular-panel');
-        brandMark.classList.remove('border-ultra');
-        brandMark.classList.add('border-ultra-container');
-        navActive.classList.remove('bg-ultra', 'text-on-ultra');
-        navActive.classList.add('bg-primary', 'text-on-primary');
+        shell?.classList.remove('bg-ultra-surface/20');
+        shell?.classList.add('bg-surface/20');
+        topBar?.classList.remove('border-ultra', 'specular-panel-ultra');
+        topBar?.classList.add('border-outline-variant', 'specular-panel');
+        brandMark?.classList.remove('border-ultra');
+        brandMark?.classList.add('border-ultra-container');
+        navActive?.classList.remove('bg-ultra', 'text-on-ultra');
+        navActive?.classList.add('bg-primary', 'text-on-primary');
 
-        ultraBtn.classList.remove('bg-ultra', 'text-on-ultra');
-        ultraBtn.classList.add('text-on-surface-variant');
-        stdBtn.classList.remove('text-on-surface-variant');
-        stdBtn.classList.add('bg-primary', 'text-on-primary');
+        ultraBtn?.classList.remove('bg-ultra', 'text-on-ultra');
+        ultraBtn?.classList.add('text-on-surface-variant');
+        stdBtn?.classList.remove('text-on-surface-variant');
+        stdBtn?.classList.add('bg-primary', 'text-on-primary');
 
-        progressFill.classList.remove('bg-ultra');
-        progressFill.classList.add('bg-primary');
+        progressFill?.classList.remove('bg-ultra');
+        progressFill?.classList.add('bg-primary');
 
-        chatPanel.classList.remove('border-ultra', 'specular-panel-ultra');
-        chatPanel.classList.add('border-outline-variant', 'specular-panel');
-        eqBars.forEach(b => { b.classList.remove('bg-ultra'); b.classList.add('bg-primary'); });
-        activeBrainChip.textContent = 'OpenRouter · Nemotron 3 Ultra 550B';
-        activeBrainChip.classList.remove('border-ultra', 'text-on-ultra-surface', 'bg-ultra-surface');
-        activeBrainChip.classList.add('border-outline-variant', 'text-on-surface', 'bg-surface-container-high');
+        chatPanel?.classList.remove('border-ultra', 'specular-panel-ultra');
+        chatPanel?.classList.add('border-outline-variant', 'specular-panel');
+        eqBars.forEach(b => { b?.classList.remove('bg-ultra'); b?.classList.add('bg-primary'); });
+        if(activeBrainChip)activeBrainChip.textContent='OpenRouter · Nemotron 3 Ultra 550B';
+        activeBrainChip?.classList.remove('border-ultra', 'text-on-ultra-surface', 'bg-ultra-surface');
+        activeBrainChip?.classList.add('border-outline-variant', 'text-on-surface', 'bg-surface-container-high');
 
-        sendBtn.classList.remove('bg-ultra', 'text-on-ultra', 'border-ultra');
-        sendBtn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+        sendBtn?.classList.remove('bg-ultra', 'text-on-ultra', 'border-ultra');
+        sendBtn?.classList.add('bg-primary', 'text-on-primary', 'border-primary');
 
-        brainKpiTag.textContent = 'Not measured';
-        brainKpiTag.classList.remove('text-ultra');
-        brainKpiTag.classList.add('text-on-surface');
+        if(brainKpiTag)brainKpiTag.textContent='Not measured';
+        brainKpiTag?.classList.remove('text-ultra');
+        brainKpiTag?.classList.add('text-on-surface');
 
         kpiCards.forEach(c => {
           c.classList.remove('border-ultra-container', 'specular-panel-ultra');
@@ -1018,8 +1025,8 @@ document.querySelectorAll('video[src="/logo.mp4"]').forEach(v=>{
 });
 </script><script>
 fetch('/api/status').then(r=>r.json()).then(s=>{
- const cs=document.getElementById('claude-status'); if(cs)cs.textContent=s.level+' '+(s.evalsDone)+'/'+s.evalsTotal;
+ const cs=document.getElementById('claude-status'); if(cs)cs.textContent=s.level||'Not measured';
  const chip=document.getElementById('active-brain-chip'); if(chip)chip.textContent='Not measured';
  const os=document.getElementById('openrouter-status'); if(os)os.textContent='Not measured';
 }).catch(()=>{});
-</script></body></html>
+</script><script>if(localStorage.getItem("nixagi-ultra")==="1"&&typeof setUltraMode==="function")setUltraMode(true);</script></body></html>

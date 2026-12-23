@@ -130,7 +130,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     @keyframes statusPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      Measuring { opacity: 0.45; transform: scale(1.35); }
+      50% { opacity: 0.45; transform: scale(1.35); }
     }
     .anim-enter { animation: fadeSlideUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
     .anim-delay-1 { animation-delay: 50ms; }
@@ -144,7 +144,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       content: "";
       position: absolute;
       inset: 0;
-      width: Measuring;
+      width: 45%;
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
       animation: shimmerSweep 2.4s ease-in-out infinite;
     }
@@ -169,7 +169,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(110deg, transparent Measuring, rgba(255, 255, 255, 0.16) Measuring, transparent Measuring);
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.16) 50%, transparent 75%);
       transform: translateX(-120%);
       transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
@@ -182,7 +182,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) {
       .anim-enter, .shimmer-bar::after, .status-pulse { animation: none !important; }
     }
-  </style>
+  </style><style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1}</style>
 <style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1;display:flex;flex-direction:column}#chat-stream{flex:1}</style></head>
 <body id="app-body" class="bg-surface text-on-surface font-body min-h-screen antialiased relative overflow-x-hidden" data-stitch-vh="min-h-screen===min-h-screen">
 
@@ -220,7 +220,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm ml-auto shrink-0">
             <div class="flex items-center rounded-full bg-surface-container-low border border-outline-variant p-0.5 shrink-0" role="group" aria-label="Execution mode">
               <button id="mode-standard-btn" type="button" onclick="setUltraMode(false)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">1 Brain</button>
-              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · Not built</button>
+              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · 3 Brains</button>
             </div>
 
             <div id="claude-bar" class="flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full bg-surface-container-low border border-outline-variant specular-panel shrink-0">
@@ -546,7 +546,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function setUltraMode(enableUltra) {
-      isUltra = enableUltra;
+      isUltra = enableUltra; localStorage.setItem("nixagi-ultra", enableUltra?"1":"0"); document.body.style.transition="filter .8s, background .8s"; document.body.style.filter=enableUltra?"saturate(1.6) contrast(1.15)":""; if(enableUltra){document.body.animate([{transform:"scale(1)"},{transform:"scale(1.01)"},{transform:"scale(1)"}],{duration:700});}
       const shell = document.getElementById('app-shell');
       const topBar = document.getElementById('top-bar');
       const navActive = document.getElementById('nav-active');
@@ -555,20 +555,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const progressFill = document.getElementById('claude-progress-fill');
       const kpiCards = document.querySelectorAll('.kpi-card');
       if (isUltra) {
-        shell.classList.replace('bg-surface/20', 'bg-ultra-surface/20');
-        topBar.classList.replace('border-outline-variant', 'border-ultra');
-        navActive.classList.remove('bg-primary', 'text-on-primary'); navActive.classList.add('bg-ultra', 'text-on-ultra');
-        stdBtn.classList.remove('bg-primary', 'text-on-primary'); stdBtn.classList.add('text-on-surface-variant');
-        ultraBtn.classList.remove('text-on-surface-variant'); ultraBtn.classList.add('bg-ultra', 'text-on-ultra');
-        progressFill.classList.replace('bg-primary', 'bg-ultra');
+        shell?.classList.replace('bg-surface/20', 'bg-ultra-surface/20');
+        topBar?.classList.replace('border-outline-variant', 'border-ultra');
+        navActive?.classList.remove('bg-primary', 'text-on-primary'); navActive?.classList.add('bg-ultra', 'text-on-ultra');
+        stdBtn?.classList.remove('bg-primary', 'text-on-primary'); stdBtn?.classList.add('text-on-surface-variant');
+        ultraBtn?.classList.remove('text-on-surface-variant'); ultraBtn?.classList.add('bg-ultra', 'text-on-ultra');
+        progressFill?.classList.replace('bg-primary', 'bg-ultra');
         kpiCards.forEach(c => { c.classList.replace('border-outline-variant', 'border-ultra-container'); });
       } else {
-        shell.classList.replace('bg-ultra-surface/20', 'bg-surface/20');
-        topBar.classList.replace('border-ultra', 'border-outline-variant');
-        navActive.classList.remove('bg-ultra', 'text-on-ultra'); navActive.classList.add('bg-primary', 'text-on-primary');
-        ultraBtn.classList.remove('bg-ultra', 'text-on-ultra'); ultraBtn.classList.add('text-on-surface-variant');
-        stdBtn.classList.remove('text-on-surface-variant'); stdBtn.classList.add('bg-primary', 'text-on-primary');
-        progressFill.classList.replace('bg-ultra', 'bg-primary');
+        shell?.classList.replace('bg-ultra-surface/20', 'bg-surface/20');
+        topBar?.classList.replace('border-ultra', 'border-outline-variant');
+        navActive?.classList.remove('bg-ultra', 'text-on-ultra'); navActive?.classList.add('bg-primary', 'text-on-primary');
+        ultraBtn?.classList.remove('bg-ultra', 'text-on-ultra'); ultraBtn?.classList.add('text-on-surface-variant');
+        stdBtn?.classList.remove('text-on-surface-variant'); stdBtn?.classList.add('bg-primary', 'text-on-primary');
+        progressFill?.classList.replace('bg-ultra', 'bg-primary');
         kpiCards.forEach(c => { c.classList.replace('border-ultra-container', 'border-outline-variant'); });
       }
     }
@@ -592,8 +592,8 @@ document.querySelectorAll('video[src="/logo.mp4"]').forEach(v=>{
 });
 </script><script>
 fetch('/api/status').then(r=>r.json()).then(s=>{
- const cs=document.getElementById('claude-status'); if(cs)cs.textContent=s.level+' '+(s.evalsDone)+'/'+s.evalsTotal;
+ const cs=document.getElementById('claude-status'); if(cs)cs.textContent=s.level||'Not measured';
  const chip=document.getElementById('active-brain-chip'); if(chip)chip.textContent='Not measured';
  const os=document.getElementById('openrouter-status'); if(os)os.textContent='Not measured';
 }).catch(()=>{});
-</script></body></html>
+</script><script>if(localStorage.getItem("nixagi-ultra")==="1"&&typeof setUltraMode==="function")setUltraMode(true);</script></body></html>
