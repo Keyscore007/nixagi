@@ -244,13 +244,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       .anim-enter, .eq-bar, .shimmer-bar::after, .entity-prowl, .glass-ripple, .status-pulse { animation: none !important; }
     }
   </style>
-</head>
-<body id="app-body" class="bg-surface text-on-surface font-body min-h-[1024px] antialiased relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1;display:flex;flex-direction:column}#chat-stream{flex:1}</style></head>
+<body id="app-body" class="bg-surface text-on-surface font-body min-h-screen antialiased relative overflow-x-hidden" data-stitch-vh="min-h-screen===min-h-screen">
 
   <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
   <canvas id="vfx-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <div id="app-shell" class="relative z-10 min-h-[1024px] flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div id="app-shell" class="relative z-10 min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
 
     <!-- Top Command Bar (Rounded Capsule Header) -->
     <div class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-gutter-lg pt-gutter-md">
@@ -261,7 +261,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center gap-gutter-md min-w-0">
             <div class="flex items-center gap-gutter-sm shrink-0">
               <span id="brand-mark" class="inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_16px_rgba(153,27,27,0.55)] transition-transform duration-state-change hover:scale-105">
-                <video src="/logo.mp4" autoplay loop muted playsinline class="w-full h-full object-cover" aria-label="NIX AGI skull emblem"></video>
+                <video src="/logo.mp4" autoplay muted playsinline class="w-full h-full object-cover" aria-label="NIX AGI skull emblem"></video>
               </span>
               <div class="flex flex-col leading-tight">
                 <span class="font-title text-title-md font-extrabold tracking-wider text-ultra drop-shadow-[0_0_10px_rgba(153,27,27,0.85)] whitespace-nowrap" data-design-text-token="title-md">NIX AGI</span>
@@ -373,7 +373,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-center gap-gutter-sm">
               <!-- Skull Video Emblem -->
               <span class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_14px_rgba(153,27,27,0.45)]">
-                <video src="/logo.mp4" autoplay loop muted playsinline class="w-full h-full object-cover" aria-label="KRONOS AGI skull emblem"></video>
+                <video src="/logo.mp4" autoplay muted playsinline class="w-full h-full object-cover" aria-label="KRONOS AGI skull emblem"></video>
               </span>
               <!-- Live Kinetic Equalizer Bars -->
               <div class="flex items-end gap-0.5 h-5 px-gutter-xs" aria-hidden="true">
@@ -1024,6 +1024,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       const summary = uploadedFiles.length ? `${val ? val + ' ' : ''}[Files: ${uploadedFiles.join(', ')}]` : val;
       appendMessage('Knaitiq Singh', summary);
+      appendMessage('nixagi', 'Working...');
+      fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:summary})})
+        .then(r=>r.json()).then(j=>appendMessage('nixagi', j.output||j.error||'No reply'))
+        .catch(()=>appendMessage('nixagi','Connection error, try again'));
       input.value = '';
       uploadedFiles.length = 0;
       renderAttachedFiles();
@@ -1040,4 +1044,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
-</body></html>
+<script>
+document.querySelectorAll('video[src="/logo.mp4"]').forEach(v=>{
+ v.removeAttribute('loop'); v.muted=true; v.play().catch(()=>{});
+ let alive=false;
+ v.addEventListener('ended',()=>{alive=true;v.currentTime=7;v.play().catch(()=>{})});
+ v.addEventListener('timeupdate',()=>{if(alive&&v.currentTime>9.5){v.currentTime=7;}});
+});
+</script></body></html>
