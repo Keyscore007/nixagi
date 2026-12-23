@@ -9,7 +9,7 @@ async function callModel(m,job){ console.log('trying',m.provider,m.model);
     const r=await fetchTimeout(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env[m.env]},
       body:JSON.stringify({model:m.model,messages:[{role:'user',content:job.prompt||job.task||''}]})});
     if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));
-    const j=await r.json();return j.choices[0].message.content;
+    const j=await r.json(); if(m.provider==='cohere'){const c=j.message&&j.message.content; return Array.isArray(c)?c.map(x=>x.text||'').join(''):String(c||j.text||'');} return j.choices[0].message.content;
   }
   const r=await fetchTimeout('https://generativelanguage.googleapis.com/v1beta/models/'+m.model+':generateContent?key='+process.env[m.env],
     {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:job.prompt||job.task||''}]}]})});
