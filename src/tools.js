@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path');
-const PROTECTED=['docs/SAFETY_LOCKS.md','evals/','.github/workflows/'];
+const PROTECTED=['docs/SAFETY_LOCKS.md','src/safety.js','evals/','test/','.github/workflows/','scripts/check-locks.sh'];
 function guard(root,p){const full=path.resolve(root,p);if(!full.startsWith(path.resolve(root)))throw new Error('path escape blocked');
  const rel=path.relative(root,full).split(path.sep).join('/');
  if(PROTECTED.some(x=>rel===x||rel.startsWith(x)))throw new Error('safety lock: protected path '+rel);
