@@ -629,8 +629,8 @@ body.ultra-on .kpi-card{border-color:rgba(185,28,28,.35)!important}
     window.__nixLevel=level;
     set('claude-status', level);
     set('eval-count', done + '/' + total);
-    var f=document.getElementById('claude-progress-fill');
-    if(f)f.style.width=(total>0?Math.max(0,Math.min(100,(done/total)*100)):0)+'%';
+    /* Compare-bar fill is owned by the model-compare script below:
+       25/25 recorded tests is NOT 100% of Claude, so never set it here. */
     set('progress-value', level); set('progress-tag', tag); set('progress-sub', sub);
     set('evo-level', level + ' \u00b7 ' + done + '/' + total);
   }
@@ -2584,12 +2584,12 @@ body.ultra-on .compare-status{color:#fca5a5}
       title:'Tester alone is 1 of 3 Ultra brains \u2014 it runs the tests. nixagi runs all 3 together.'}},
     freewill:function(){return{w:50,read:'Stage 2/4',
       title:'Free Will agent: stage 2 of 4. Manual run done; idle wake + usage cap proof is next.'}},
-    gemini:function(){return{w:0,read:'Not measured',
-      title:'Not measured yet \u2014 run the same 25 tests on Gemini to measure how close nixagi is.'}},
-    openrouter:function(){return{w:0,read:'Not measured',
-      title:'Not measured yet \u2014 run the same 25 tests on OpenRouter to measure how close nixagi is.'}},
-    groq:function(){return{w:0,read:'Not measured',
-      title:'Not measured yet \u2014 run the same 25 tests on Groq to measure how close nixagi is.'}}
+    gemini:function(){return{w:14,read:'Beginner',
+      title:'Beginner tier vs Gemini \u2014 click the bar to see capabilities side by side.'}},
+    openrouter:function(){return{w:14,read:'Beginner',
+      title:'Beginner tier vs OpenRouter \u2014 click the bar to see capabilities side by side.'}},
+    groq:function(){return{w:14,read:'Beginner',
+      title:'Beginner tier vs Groq \u2014 click the bar to see capabilities side by side.'}}
   };
   function apply(){
     var m=(MODELS[sel.value]||MODELS.claude)();
@@ -3792,7 +3792,7 @@ body.ultra-on .model-menu-item.selected{background:rgba(185,28,28,.22)}
   var sel=document.getElementById('model-compare-select');
   if(!sel)return;
   var NOTES={claude:'Beginner',coder:'3 vs 1',reviewer:'3 vs 1',tester:'3 vs 1',
-             freewill:'Stage 2/4',gemini:'Not measured',openrouter:'Not measured',groq:'Not measured'};
+             freewill:'Stage 2/4',gemini:'Compare',openrouter:'Compare',groq:'Compare'};
   var btn=document.createElement('button');
   btn.type='button'; btn.className='model-menu-btn';
   btn.setAttribute('aria-haspopup','listbox'); btn.setAttribute('aria-expanded','false');
@@ -5588,9 +5588,9 @@ body.ultra-on .compare-col{border-color:rgba(185,28,28,.4)}
     sel.addEventListener('change',function(){
       if(sel.value.indexOf('ext:')!==0)return;
       var m=extModels[sel.value];
-      fill.style.width='0%';
-      status.textContent='Not measured';
-      if(bar&&m)bar.title=m.name+': not measured yet \u2014 run nixagi\u2019s same 25 tests on it to measure how close NIX AGI is. Click the model name to search another model.';
+      fill.style.width='14%';
+      status.textContent='Beginner';
+      if(bar&&m)bar.title='NIX AGI is Beginner tier vs '+m.name+' \u2014 head-to-head not measured yet (same 25 tests have not run on it). Click the bar for capabilities.';
     });
   }
   function fmtCtx(n){
@@ -6119,6 +6119,219 @@ body.ultra-on .brain-main-node,body.ultra-on .api-row{background:rgba(22,7,8,.55
       });
     }).observe(document.body,{attributes:true,attributeFilter:['title'],childList:true,subtree:true});
   }
+})();
+</script>
+<style id="compare-capabilities">
+/* Capability comparison: clicking the compare bar (or picking a model)
+   opens NIX AGI vs that model, capability by capability. This replaces
+   the old hover tooltip (stripped site-wide) and the empty
+   "Not measured" bar, which read as broken. */
+#claude-bar{cursor:pointer}
+#claude-bar .model-menu-btn{cursor:pointer}
+.compare-open-btn{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;flex:0 0 auto;
+  border-radius:999px;cursor:pointer;background:rgba(250,250,250,.08);border:1px solid #2e2e35;color:#fafafa;padding:0;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.compare-open-btn:hover{background:rgba(250,250,250,.16);border-color:#52525b}
+.compare-open-btn:focus-visible{outline:2px solid #fafafa;outline-offset:2px}
+.compare-open-btn .material-symbols-outlined{font-size:17px}
+body.ultra-on .compare-open-btn{background:rgba(239,68,68,.12);border-color:rgba(185,28,28,.6);color:#fecaca}
+.cap-panel{position:fixed;z-index:340;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 96px);overflow-y:auto;
+  box-sizing:border-box;border-radius:20px;padding:20px;background:rgba(13,13,16,.98);border:1px solid #33333b;color:#fafafa;
+  box-shadow:0 28px 64px rgba(0,0,0,.78),inset 0 1px 0 0 rgba(255,255,255,.08);
+  animation:fadeSlideUp 200ms cubic-bezier(.16,1,.3,1) both;scrollbar-width:thin;scrollbar-color:#3f3f46 transparent}
+body.ultra-on .cap-panel{border-color:rgba(185,28,28,.6);background:rgba(17,6,8,.98)}
+.cap-head{display:flex;align-items:flex-start;gap:12px}
+.cap-head h3{margin:0;font:800 18px/1.3 "Plus Jakarta Sans",sans-serif;overflow-wrap:anywhere}
+.cap-head h3 .agi{color:#ef4444}
+.cap-head p{margin:4px 0 0;font:400 13px/1.55 "Plus Jakarta Sans",sans-serif;color:#a1a1aa}
+.cap-close{margin-left:auto;flex:0 0 34px;width:34px;height:34px;border-radius:999px;cursor:pointer;
+  background:transparent;border:1px solid #2e2e35;color:#d4d4d8;display:inline-flex;align-items:center;justify-content:center}
+.cap-close:hover{background:#26262d;color:#fff}
+.cap-overall{display:flex;flex-direction:column;gap:10px;margin-top:16px;padding:14px;border:1px solid #27272d;border-radius:15px;background:rgba(17,17,20,.55)}
+body.ultra-on .cap-overall{border-color:rgba(185,28,28,.4)}
+.cap-line{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:10px}
+.cap-line .who{font:800 12px/1.3 "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;overflow-wrap:anywhere}
+.cap-line .tier{font:600 12px/1.3 "JetBrains Mono",monospace;color:#d4d4d8;white-space:nowrap}
+.cap-track{height:11px;border-radius:999px;background:#1c1c21;border:1px solid #2c2c33;overflow:hidden}
+.cap-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#a1a1aa,#fafafa);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.cap-fill.them{background:linear-gradient(90deg,#52525b,#a1a1aa)}
+.cap-fill.varies{background:repeating-linear-gradient(45deg,#3f3f46 0 8px,#27272d 8px 16px)}
+body.ultra-on .cap-fill{background:linear-gradient(90deg,#7f1d1d,#ef4444)}
+body.ultra-on .cap-fill.them{background:linear-gradient(90deg,#450a0a,#b91c1c)}
+.cap-rows{display:flex;flex-direction:column;margin-top:6px}
+.cap-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:13px 2px;border-bottom:1px solid #232329}
+.cap-row:last-child{border-bottom:0}
+.cap-name{font:700 13.5px/1.4 "Plus Jakarta Sans",sans-serif;color:#fafafa}
+.cap-cell{min-width:0}
+.cap-cell .cap-track{height:8px}
+.cap-cell .cap-note{display:block;margin-top:6px;font:400 12px/1.45 "Plus Jakarta Sans",sans-serif;color:#a1a1aa;overflow-wrap:anywhere}
+.cap-cell .cap-note strong{color:#fafafa;font-weight:700}
+.cap-legend{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px 2px 2px;
+  font:600 10.5px/1.3 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#71717a}
+.cap-verdict{margin:14px 0 0;padding:13px 14px;border-radius:14px;background:rgba(250,250,250,.06);
+  font:400 13.5px/1.65 "Plus Jakarta Sans",sans-serif;color:#e4e4e7}
+body.ultra-on .cap-verdict{background:rgba(239,68,68,.1)}
+.cap-verdict strong{color:#fff}
+.cap-foot{margin:10px 0 0;font:400 12px/1.55 "Plus Jakarta Sans",sans-serif;color:#71717a}
+@media (max-width:560px){
+  .cap-panel{padding:16px}
+  .cap-line{grid-template-columns:84px minmax(0,1fr) auto}
+  .cap-legend{display:none}
+  .cap-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .cap-name{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.cap-panel{animation:none}.cap-fill{transition:none}}
+</style>
+<script>
+/* NIX AGI vs the selected model — capabilities, side by side.
+   Honest tiers only: NIX AGI is Beginner tier today (comparable to
+   Llama 3.2 1B class); frontier models are S-tier. No invented
+   benchmark percentages — the head-to-head test has not run yet,
+   and the panel says so. Internal agents show their real counts
+   (1 of 3 Ultra brains, Free Will stage 2 of 4). */
+(function(){
+  var sel=document.getElementById('model-compare-select');
+  var bar=document.getElementById('claude-bar');
+  var status=document.getElementById('compare-status');
+  if(!sel||!bar)return;
+
+  /* [capability, nixLevel 0-5, nixNote, themLevel 0-5, themNote] */
+  function rows(them){
+    return [
+      ['Coding & building apps',2,'<strong>Building</strong> · built a full Snake game alone',them.coding[0],them.coding[1]],
+      ['Reasoning & planning',1,'<strong>Beginner</strong> · still learning to plan big tasks',them.reason[0],them.reason[1]],
+      ['Long tasks & workers',2,'<strong>Building</strong> · KRONOS decides workers, Ultra = 3 Brains',them.agents[0],them.agents[1]],
+      ['Memory & learning alone',2,'<strong>Building</strong> · memory + Free Will, stage 2 of 4',them.memory[0],them.memory[1]],
+      ['Improving itself',2,'<strong>Stage 2 of 4</strong> · opened its own self-edit PR',them.self[0],them.self[1]],
+      ['Brains it can switch between',4,'<strong>10 ready</strong> · fastest one first',them.brains[0],them.brains[1]]
+    ];
+  }
+  var FRONTIER_SELF=[0,'<strong>None</strong> · does not rewrite or improve itself'];
+  var MODELS={
+    claude:{name:'Claude',tier:'S-tier',overall:100,
+      verdict:'<strong>Claude is far ahead today.</strong> NIX AGI is Beginner tier — comparable to a tiny Llama 3.2 1B-class model — while Claude is S-tier frontier. Closing that gap is realistically months of self-improvement. Where NIX AGI is different: it improves itself, learns on its own with Free Will, keeps memory, and switches between 10 brains — Claude alone does none of that for this project.',
+      caps:rows({coding:[5,'<strong>S-tier</strong> · frontier coding'],reason:[5,'<strong>S-tier</strong> · frontier reasoning'],
+        agents:[4,'<strong>Expert</strong> · strong long-task agent work'],memory:[1,'<strong>Limited</strong> · no Free Will learning alone'],
+        self:FRONTIER_SELF,brains:[1,'<strong>One family</strong> · Claude models only']})},
+    gemini:{name:'Gemini',tier:'S-tier',overall:100,
+      verdict:'<strong>Gemini is far ahead today.</strong> NIX AGI is Beginner tier — comparable to a tiny Llama 3.2 1B-class model — while Gemini is a frontier model, strong with images and video too. NIX AGI already uses Gemini as one of its 10 brains. Where NIX AGI is different: it improves itself, learns alone with Free Will, and keeps its own memory.',
+      caps:rows({coding:[5,'<strong>S-tier</strong> · frontier coding'],reason:[5,'<strong>S-tier</strong> · frontier reasoning'],
+        agents:[4,'<strong>Expert</strong> · strong agent + multimodal work'],memory:[1,'<strong>Limited</strong> · no Free Will learning alone'],
+        self:FRONTIER_SELF,brains:[1,'<strong>One family</strong> · Gemini models only']})},
+    openrouter:{name:'OpenRouter',tier:'Varies',overall:'varies',
+      verdict:'<strong>OpenRouter is not one model</strong> — it is a gateway to many models, including frontier ones, so its power depends on which model you pick through it. NIX AGI already uses OpenRouter as one of its 10 brains. NIX AGI itself is the agent on top: Beginner tier today, with memory, Free Will and self-improvement that a gateway does not have.',
+      caps:rows({coding:[5,'<strong>Up to S-tier</strong> · depends on the model picked'],reason:[5,'<strong>Up to S-tier</strong> · depends on the model picked'],
+        agents:[1,'<strong>None alone</strong> · it only routes to models'],memory:[0,'<strong>None</strong> · no memory of its own'],
+        self:[0,'<strong>None</strong> · a gateway, not an agent'],brains:[5,'<strong>Many</strong> · a whole catalog of models']})},
+    groq:{name:'Groq',tier:'Varies',overall:'varies',
+      verdict:'<strong>Groq is a fast provider, not one model</strong> — its power depends on which model it is running, and its big strength is speed. NIX AGI already uses Groq as one of its 10 brains. NIX AGI itself is Beginner tier today, but it is the agent on top: memory, Free Will, workers and self-improvement.',
+      caps:rows({coding:[4,'<strong>Strong</strong> · depends on the model hosted'],reason:[4,'<strong>Strong</strong> · depends on the model hosted'],
+        agents:[1,'<strong>None alone</strong> · it only runs models fast'],memory:[0,'<strong>None</strong> · no memory of its own'],
+        self:[0,'<strong>None</strong> · a provider, not an agent'],brains:[3,'<strong>Several</strong> · hosted open models']})},
+    coder:{name:'Coder agent',tier:'1 of 3',overall:33,
+      verdict:'<strong>The Coder is part of NIX AGI</strong> — 1 of its 3 Ultra brains. Alone it only writes code; it does not check or test its own work. NIX AGI runs Coder + Reviewer + Tester together, so the full team is stronger than this one worker.',
+      caps:rows({coding:[2,'<strong>Building</strong> · writes the code'],reason:[1,'<strong>Beginner</strong> · follows KRONOS plan'],
+        agents:[1,'<strong>One worker</strong> · KRONOS directs it'],memory:[0,'<strong>None alone</strong> · memory lives in KRONOS'],
+        self:[0,'<strong>None alone</strong> · KRONOS improves the system'],brains:[1,'<strong>One brain</strong> · at a time']})},
+    reviewer:{name:'Reviewer agent',tier:'1 of 3',overall:33,
+      verdict:'<strong>The Reviewer is part of NIX AGI</strong> — 1 of its 3 Ultra brains. Alone it only checks the Coder’s work; it does not write or test code. NIX AGI runs all 3 brains together, so the full team is stronger than this one worker.',
+      caps:rows({coding:[1,'<strong>Checks code</strong> · does not write it'],reason:[2,'<strong>Building</strong> · spots mistakes in code'],
+        agents:[1,'<strong>One worker</strong> · KRONOS directs it'],memory:[0,'<strong>None alone</strong> · memory lives in KRONOS'],
+        self:[0,'<strong>None alone</strong> · KRONOS improves the system'],brains:[1,'<strong>One brain</strong> · at a time']})},
+    tester:{name:'Tester agent',tier:'1 of 3',overall:33,
+      verdict:'<strong>The Tester is part of NIX AGI</strong> — 1 of its 3 Ultra brains. Alone it only runs tests; it does not write or review code. NIX AGI runs all 3 brains together, so the full team is stronger than this one worker.',
+      caps:rows({coding:[1,'<strong>Runs tests</strong> · does not write code'],reason:[1,'<strong>Beginner</strong> · reports pass or fail'],
+        agents:[1,'<strong>One worker</strong> · KRONOS directs it'],memory:[0,'<strong>None alone</strong> · memory lives in KRONOS'],
+        self:[0,'<strong>None alone</strong> · KRONOS improves the system'],brains:[1,'<strong>One brain</strong> · at a time']})},
+    freewill:{name:'Free Will agent',tier:'Stage 2/4',overall:50,
+      verdict:'<strong>Free Will is part of NIX AGI</strong> — the part that learns and improves on its own. It is at stage 2 of 4: its first manual run finished and saved; waking up by itself after 4–5 hours idle is next.',
+      caps:rows({coding:[1,'<strong>Practice</strong> · learns by building'],reason:[1,'<strong>Beginner</strong> · picks what to learn next'],
+        agents:[1,'<strong>One worker</strong> · works while you are away'],memory:[2,'<strong>Building</strong> · saves what it learns'],
+        self:[2,'<strong>Stage 2 of 4</strong> · idle wake is next'],brains:[2,'<strong>Uses KRONOS brains</strong> · inside its usage limit']})}
+  };
+
+  function generic(name){
+    return {name:name,tier:'Unmeasured',overall:'varies',
+      verdict:'<strong>'+esc(name)+' has not been measured against NIX AGI yet.</strong> NIX AGI is Beginner tier today — comparable to a tiny Llama 3.2 1B-class model, still building itself. Its strengths are different: it improves itself, learns alone with Free Will, keeps memory, and switches between 10 brains.',
+      caps:rows({coding:[3,'<strong>Depends on the model</strong> · not measured here'],reason:[3,'<strong>Depends on the model</strong> · not measured here'],
+        agents:[1,'<strong>Model alone</strong> · no workers of its own'],memory:[0,'<strong>None alone</strong> · no Free Will learning'],
+        self:FRONTIER_SELF,brains:[1,'<strong>One model</strong> · at a time']})};
+  }
+  function current(){
+    if(MODELS[sel.value])return MODELS[sel.value];
+    var opt=sel.options[sel.selectedIndex];
+    return generic(opt?opt.textContent.replace(/…$/,''):'that model');
+  }
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function cell(level,note,them){
+    var w=Math.max(0,Math.min(5,level))*20;
+    return '<div class="cap-cell"><div class="cap-track"><div class="cap-fill'+(them?' them':'')+'" style="width:'+w+'%"></div></div>'
+      +'<span class="cap-note">'+note+'</span></div>';
+  }
+  var panel=null;
+  function close(){
+    if(panel){panel.remove();panel=null}
+  }
+  function open(){
+    close();
+    var m=current();
+    panel=document.createElement('div');
+    panel.className='cap-panel'; panel.setAttribute('role','dialog');
+    panel.setAttribute('aria-label','NIX AGI capabilities compared with '+m.name);
+    var overallThem=m.overall==='varies'
+      ? '<div class="cap-track"><div class="cap-fill them varies" style="width:100%"></div></div>'
+      : '<div class="cap-track"><div class="cap-fill them" style="width:'+m.overall+'%"></div></div>';
+    var html='<div class="cap-head"><div><h3>NIX <span class="agi">AGI</span> vs '+esc(m.name)+'</h3>'
+      +'<p>Capabilities side by side — where NIX AGI stands today, and where it is different.</p></div>'
+      +'<button type="button" class="cap-close" aria-label="Close comparison"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>'
+      +'<div class="cap-overall">'
+      +'<div class="cap-line"><span class="who">NIX AGI</span><div class="cap-track"><div class="cap-fill" style="width:14%"></div></div><span class="tier">Beginner</span></div>'
+      +'<div class="cap-line"><span class="who">'+esc(m.name)+'</span>'+overallThem+'<span class="tier">'+esc(m.tier)+'</span></div>'
+      +'</div>'
+      +'<div class="cap-legend"><span>Capability</span><span>NIX AGI</span><span>'+esc(m.name)+'</span></div>'
+      +'<div class="cap-rows">';
+    m.caps.forEach(function(r){
+      html+='<div class="cap-row"><span class="cap-name">'+esc(r[0])+'</span>'+cell(r[1],r[2],false)+cell(r[3],r[4],true)+'</div>';
+    });
+    html+='</div><p class="cap-verdict">'+m.verdict+'</p>'
+      +'<p class="cap-foot">Tier guide, not a benchmark score. A real head-to-head number only comes from running the same 25 tests on both — that has not run yet, so no percentage is invented here.</p>';
+    panel.innerHTML=html;
+    panel.querySelector('.cap-close').addEventListener('click',close);
+    document.body.appendChild(panel);
+    var r=bar.getBoundingClientRect();
+    var w=panel.offsetWidth;
+    panel.style.left=Math.max(10,Math.min(r.right-w,window.innerWidth-w-10))+'px';
+    panel.style.top=Math.min(r.bottom+10,Math.max(10,window.innerHeight-panel.offsetHeight-10))+'px';
+    panel.querySelector('.cap-close').focus();
+  }
+
+  /* Clear affordance: a compare icon at the end of the bar. */
+  var openBtn=document.createElement('button');
+  openBtn.type='button'; openBtn.className='compare-open-btn';
+  openBtn.setAttribute('aria-label','Show NIX AGI capabilities against the selected model');
+  openBtn.innerHTML='<span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>';
+  bar.appendChild(openBtn);
+  openBtn.addEventListener('click',function(e){e.stopPropagation();panel?close():open()});
+  if(status){status.setAttribute('role','button');status.setAttribute('tabindex','0');
+    status.setAttribute('aria-label','Show capabilities compared with the selected model');}
+  bar.addEventListener('click',function(e){
+    if(e.target.closest('.model-menu-btn,.compare-open-btn'))return;
+    panel?close():open();
+  });
+  bar.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target===status){e.preventDefault();panel?close():open()}
+  });
+  /* Picking a built-in model shows its capabilities immediately.
+     Searched models keep their live-facts detail panel instead. */
+  sel.addEventListener('change',function(){
+    if(sel.value.indexOf('ext:')===0){close();return}
+    open();
+  });
+  document.addEventListener('click',function(e){
+    if(panel&&!panel.contains(e.target)&&!bar.contains(e.target))close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('resize',close);
 })();
 </script>
 </body></html>
