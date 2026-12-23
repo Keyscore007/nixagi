@@ -189,7 +189,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
   <canvas id="vfx-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <div id="app-shell" class="relative z-min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
+  <div id="app-shell" class="relative z-10 min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
 
     <!-- Top Command Bar (Rounded Capsule Header) -->
     <div class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-gutter-lg pt-gutter-md">
@@ -220,7 +220,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm ml-auto shrink-0">
             <div class="flex items-center rounded-full bg-surface-container-low border border-outline-variant p-0.5 shrink-0" role="group" aria-label="Execution mode">
               <button id="mode-standard-btn" type="button" onclick="setUltraMode(false)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">1 Brain</button>
-              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · 3 Brains</button>
+              <button id="mode-ultra-btn" type="button" onclick="setUltraMode(true)" class="whitespace-nowrap px-gutter-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Ultra · Not built</button>
             </div>
 
             <div id="claude-bar" class="flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full bg-surface-container-low border border-outline-variant specular-panel shrink-0">
@@ -274,7 +274,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="kpi-card specular-panel anim-enter anim-delay-3 h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-outline transition-colors duration-state-change">
           <header class="flex items-center justify-between gap-gutter-sm">
             <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Approved Runs</h2>
-            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">41/41 PASS</span>
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
             <p id="approved-count" class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">18</p>
@@ -473,7 +473,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function spawnMeteor() {
         const fromTop = Math.random() < 0.65;
         const speed = Math.random() * 9 + 11, angle = Math.random() * 0.32 + 0.38;
-        meteors.push({ x: fromTop ? Math.random() * w * 0.9 : -40, y: fromTop ? -40 : Math.random() * h * 0.5, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, len: Math.random() * 1+ 80, life: 1, decay: Math.random() * 0.012 + 0.011 });
+        meteors.push({ x: fromTop ? Math.random() * w * 0.9 : -40, y: fromTop ? -40 : Math.random() * h * 0.5, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, len: Math.random() * 110 + 80, life: 1, decay: Math.random() * 0.012 + 0.011 });
       }
       if (!prefersReduced) { spawnMeteor(); setTimeout(spawnMeteor, 650); }
 
@@ -593,7 +593,7 @@ document.querySelectorAll('video[src="/logo.mp4"]').forEach(v=>{
 </script><script>
 fetch('/api/status').then(r=>r.json()).then(s=>{
  const cs=document.getElementById('claude-status'); if(cs)cs.textContent=s.level+' '+(s.evalsDone)+'/'+s.evalsTotal;
- const chip=document.getElementById('active-brain-chip'); if(chip)chip.textContent=s.keys.openrouter?'Nemotron 550B · LIVE':'Brain key not set';
- const os=document.getElementById('openrouter-status'); if(os)os.textContent=s.keys.openrouter?'MAIN · LIVE':'MAIN · KEY PENDING';
+ const chip=document.getElementById('active-brain-chip'); if(chip)chip.textContent='Not measured';
+ const os=document.getElementById('openrouter-status'); if(os)os.textContent='Not measured';
 }).catch(()=>{});
 </script></body></html>
