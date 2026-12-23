@@ -1,0 +1,4 @@
+// Understand normal prompt: app/game/website -> finished interface, plan request -> plan, code request -> code, question -> answer. Add refined extras beyond spec.
+function intent(task){const t=task.toLowerCase();if(/\b(plan|roadmap|strategy)\b/.test(t)&&!/\b(make|build|create)\b/.test(t))return'plan';if(/\b(code|function|class|script)\b/.test(t))return'code';if(/\b(app|game|website|music|dashboard|tool)\b/.test(t))return'finished';return'answer'}
+function prompt(task){const i=intent(task);if(i==='finished')return 'Return ONLY complete finished playable single HTML file, refined beyond spec, extra polish features, no markdown: '+task;if(i==='plan')return 'Give clear plan only: '+task;if(i==='code')return 'Return complete code with tests only: '+task;return task}
+module.exports={intent,prompt};
