@@ -250,7 +250,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
   <canvas id="vfx-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <div id="app-shell" class="relative z-10 min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
+  <div id="app-shell" class="relative z-min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
 
     <!-- Top Command Bar (Rounded Capsule Header) -->
     <div class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-gutter-lg pt-gutter-md">
@@ -265,7 +265,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </span>
               <div class="flex flex-col leading-tight">
                 <span class="font-title text-title-md font-extrabold tracking-wider text-ultra drop-shadow-[0_0_10px_rgba(153,27,27,0.85)] whitespace-nowrap" data-design-text-token="title-md">NIX AGI</span>
-                <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Founder: Knaitiq Singh</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Read-only public dashboard</span>
               </div>
             </div>
 
@@ -303,10 +303,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Kill Switch -->
-            <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" onclick="triggerKillSwitch()" class="whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-lowest text-ultra font-label text-label-lg border border-ultra-container shadow-[0_0_16px_rgba(153,27,27,0.55)] hover:bg-ultra-surface hover:border-ultra transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ultra">
-              <span class="material-symbols-outlined text-title-md text-ultra" aria-hidden="true">power_settings_new</span>
-              <span data-design-text-token="label-lg">Kill Switch</span>
-            </button>
+            
           </div>
         </div>
       </header>
@@ -335,7 +332,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
             <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">73</p>
-            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Keyscore007/nixagi</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">nixagi</span>
           </div>
         </article>
 
@@ -356,7 +353,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="brain-kpi-tag" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">LIVE PASS</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
-            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums truncate" data-design-text-token="headline-lg">10 Keys</p>
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums truncate" data-design-text-token="headline-lg">Keys</p>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">18 internal agents</span>
           </div>
         </article>
@@ -365,15 +362,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 2-Column Split: Main AGI Chat (Left) + Active Run & Telemetry Rail (Right) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
-        <!-- Left Column: KRONOS AGI Chat (100% Crisp, Zero Blur) -->
-        <section id="chat-panel" aria-label="KRONOS AGI Conversation" class="specular-panel lg:col-span-8 flex flex-col rounded-lg bg-surface-container-low/35 border border-outline-variant overflow-hidden">
+        <!-- Left Column: nixagi AGI Chat (100% Crisp, Zero Blur) -->
+        <section id="chat-panel" aria-label="nixagi AGI Conversation" class="specular-panel lg:col-span-8 flex flex-col rounded-lg bg-surface-container-low/35 border border-outline-variant overflow-hidden">
 
           <!-- Chat Header (100% Solid Opaque, Razor-Sharp Text) -->
           <div id="chat-header" class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-surface-container border-b border-outline-variant">
             <div class="flex items-center gap-gutter-sm">
               <!-- Skull Video Emblem -->
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_14px_rgba(153,27,27,0.45)]">
-                <video src="/logo.mp4" autoplay muted playsinline class="w-full h-full object-cover" aria-label="KRONOS AGI skull emblem"></video>
+              <span class="inline-flex items-center justify-center w-h-rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_14px_rgba(153,27,27,0.45)]">
+                <video src="/logo.mp4" autoplay muted playsinline class="w-full h-full object-cover" aria-label="nixagi AGI skull emblem"></video>
               </span>
               <!-- Live Kinetic Equalizer Bars -->
               <div class="flex items-end gap-0.5 h-5 px-gutter-xs" aria-hidden="true">
@@ -384,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div>
                 <div class="flex items-center gap-gutter-xs">
-                  <h1 class="font-headline text-headline-md font-bold text-on-surface tracking-wide" data-design-text-token="headline-md">KRONOS</h1>
+                  <h1 class="font-headline text-headline-md font-bold text-on-surface tracking-wide" data-design-text-token="headline-md">nixagi</h1>
                   <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm font-medium text-on-surface" data-design-text-token="mono-sm">MAIN AGI</span>
                 </div>
                 <p class="font-body text-body-md text-on-surface/85" data-design-text-token="body-md">Single user interface · 18 sub-agents work internally and never reply directly</p>
@@ -401,37 +398,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="chat-stream" class="flex flex-col gap-gutter-md p-gutter-lg min-h-[380px]"></div>
 
           <!-- Icon-Only Composer (100% Solid Opaque, Razor-Sharp Text) -->
-          <div id="chat-composer" class="border-t border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
-            <!-- Attached Files Preview Strip (Hidden until files added) -->
-            <div id="attached-files-bar" class="hidden flex-wrap items-center gap-gutter-xs"></div>
-
-            <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
-              <!-- + Icon for Files & Documents -->
-              <label for="file-upload-input" title="Attach files &amp; documents" aria-label="Attach files and documents" class="cursor-pointer shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">add</span>
-                <input id="file-upload-input" type="file" multiple class="sr-only" onchange="handleFileUpload(event)">
-              </label>
-
-              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1 flex flex-col">
-                <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Message KRONOS</span>
-                <input id="chat-input" type="text" placeholder="Message KRONOS (e.g. run ultra code refactor on router, or wire Supabase)..." class="w-full px-gutter-md py-gutter-sm rounded-full bg-surface-container-low text-on-surface placeholder-on-surface/65 border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md font-medium">
-              </label>
-
-              <!-- Mic Icon -->
-              <button id="voice-btn" type="button" onclick="toggleVoiceInput()" title="Voice dictation" aria-label="Voice dictation" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change">
-                <span id="voice-icon" class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">mic</span>
-              </button>
-
-              <!-- Speaking / Live Talk Icon -->
-              <button id="talk-btn" type="button" onclick="toggleTalkMode()" title="Talk to KRONOS live" aria-label="Talk to KRONOS live" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change">
-                <span id="talk-icon" class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">record_voice_over</span>
-              </button>
-
-              <button id="send-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg font-semibold border border-primary hover:bg-primary-container transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-                <span data-design-text-token="label-lg">Send Task</span>
-              </button>
-            </form>
+          <div class="p-gutter-md">Read-only. Send tasks via Founder GitHub Actions.</div>
           </div>
         </section>
 
@@ -442,7 +409,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <section id="brain-matrix-card" class="panel-interactive specular-panel p-gutter-md rounded-lg bg-surface-container-low/92 border border-outline-variant flex flex-col gap-gutter-sm">
             <header class="flex items-center justify-between gap-gutter-sm">
               <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Active Brain Matrix</h2>
-              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 S-TIER</span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></span>
             </header>
 
             <div class="px-gutter-sm py-gutter-xs rounded-md bg-surface-container border border-outline-variant hover:border-outline transition-colors duration-state-change flex items-center justify-between gap-gutter-sm">
@@ -633,7 +600,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           y: startY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          len: Math.random() * 110 + 80,
+          len: Math.random() * 1+ 80,
           life: 1,
           decay: Math.random() * 0.012 + 0.011
         });
@@ -914,13 +881,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         btn.classList.add('border-ultra', 'bg-ultra-surface', 'shadow-[0_0_12px_rgba(239,68,68,0.4)]');
         icon.classList.remove('text-on-surface');
         icon.classList.add('text-ultra', 'animate-pulse');
-        if (input) input.placeholder = 'Listening... speak your directive to KRONOS';
+        if (input) input.placeholder = 'Listening... speak your directive to nixagi';
       } else {
         btn.classList.remove('border-ultra', 'bg-ultra-surface', 'shadow-[0_0_12px_rgba(239,68,68,0.4)]');
         btn.classList.add('border-outline-variant', 'bg-surface-container-low');
         icon.classList.remove('text-ultra', 'animate-pulse');
         icon.classList.add('text-on-surface');
-        if (input) input.placeholder = 'Message KRONOS (e.g. run ultra code refactor on router, or wire Supabase)...';
+        if (input) input.placeholder = 'Message nixagi (e.g. run ultra code refactor on router, or wire Supabase)...';
       }
     }
 
@@ -935,13 +902,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         btn.classList.add('border-ultra', 'bg-ultra-surface', 'shadow-[0_0_14px_rgba(239,68,68,0.5)]');
         icon.classList.remove('text-on-surface');
         icon.classList.add('text-ultra', 'animate-pulse');
-        if (input) input.placeholder = 'Live voice link open — talking with KRONOS...';
+        if (input) input.placeholder = 'Live voice link open — talking with nixagi...';
       } else {
         btn.classList.remove('border-ultra', 'bg-ultra-surface', 'shadow-[0_0_14px_rgba(239,68,68,0.5)]');
         btn.classList.add('border-outline-variant', 'bg-surface-container-low');
         icon.classList.remove('text-ultra', 'animate-pulse');
         icon.classList.add('text-on-surface');
-        if (input) input.placeholder = 'Message KRONOS (e.g. run ultra code refactor on router, or wire Supabase)...';
+        if (input) input.placeholder = 'Message nixagi (e.g. run ultra code refactor on router, or wire Supabase)...';
       }
     }
 
@@ -988,7 +955,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const userWrap = document.createElement('div');
       userWrap.className = 'flex flex-col items-end gap-gutter-xs anim-enter';
       userWrap.innerHTML = `
-        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Knaitiq Singh · now</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Founder · now</span>
         <div class="max-w-prose px-gutter-md py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant specular-panel">
           <p class="font-body text-body-lg text-on-surface text-pretty"></p>
         </div>
@@ -1002,7 +969,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       agiWrap.className = 'flex flex-col items-start gap-gutter-xs anim-enter';
       agiWrap.innerHTML = `
         <div class="flex items-center gap-gutter-sm">
-          <span class="px-gutter-sm py-0.5 rounded-full border ${badgeClass} font-mono text-mono-sm">KRONOS</span>
+          <span class="px-gutter-sm py-0.5 rounded-full border ${badgeClass} font-mono text-mono-sm">nixagi</span>
           <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${modeLabel} · now</span>
         </div>
         <div class="max-w-prose px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant specular-panel">
@@ -1023,7 +990,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setUltraMode(true);
       }
       const summary = uploadedFiles.length ? `${val ? val + ' ' : ''}[Files: ${uploadedFiles.join(', ')}]` : val;
-      appendMessage('Knaitiq Singh', summary);
+      appendMessage('Founder', summary);
       appendMessage('nixagi', 'Working...');
       fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:summary})})
         .then(r=>r.json()).then(j=>appendMessage('nixagi', j.output||j.error||'No reply'))

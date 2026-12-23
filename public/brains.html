@@ -187,7 +187,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
   <canvas id="vfx-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <div id="app-shell" class="relative z-10 min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
+  <div id="app-shell" class="relative z-min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
 
     <!-- Top Command Bar (Rounded Capsule Header) -->
     <div class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-gutter-lg pt-gutter-md">
@@ -202,7 +202,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </span>
               <div class="flex flex-col leading-tight">
                 <span class="font-title text-title-md font-extrabold tracking-wider text-ultra drop-shadow-[0_0_10px_rgba(153,27,27,0.85)] whitespace-nowrap" data-design-text-token="title-md">NIX AGI</span>
-                <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Founder: Knaitiq Singh</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Read-only public dashboard</span>
               </div>
             </div>
 
@@ -236,10 +236,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
 
-            <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" onclick="triggerKillSwitch()" class="whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-lowest text-ultra font-label text-label-lg border border-ultra-container shadow-[0_0_16px_rgba(153,27,27,0.55)] hover:bg-ultra-surface hover:border-ultra transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ultra">
-              <span class="material-symbols-outlined text-title-md text-ultra" aria-hidden="true">power_settings_new</span>
-              <span data-design-text-token="label-lg">Kill Switch</span>
-            </button>
+            
           </div>
         </div>
       </header>
@@ -256,7 +253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">LIVE PASS</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
-            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">10 Keys</p>
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">Keys</p>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Zero weak downgrade</span>
           </div>
         </article>
@@ -279,7 +276,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
             <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">18</p>
-            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Routed via KRONOS</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Routed via nixagi</span>
           </div>
         </article>
 
@@ -304,7 +301,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <header class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-surface-container border-b border-outline-variant">
               <div>
                 <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">S-Tier Brain Router &amp; APIs</h1>
-                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">10 high-capability keys · Gemini demoted · Ultra Code ensembles Coder + Reviewer + Tester</p>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">high-capability keys · Gemini demoted · Ultra Code ensembles Coder + Reviewer + Tester</p>
               </div>
               <button type="button" onclick="pingAllBrains()" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary font-label text-label-sm transition-colors duration-state-change">Ping All Keys</button>
             </header>
@@ -399,7 +396,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <section class="panel-interactive specular-panel p-gutter-md rounded-lg bg-surface-container-low/92 border border-outline-variant flex flex-col gap-gutter-sm">
             <header class="flex items-center justify-between gap-gutter-sm">
               <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">18 Internal Agents</h2>
-              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">KRONOS ONLY</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">nixagi ONLY</span>
             </header>
             <div class="grid grid-cols-2 gap-gutter-xs">
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface">Coder (4)</div>
@@ -414,7 +411,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <section class="panel-interactive specular-panel p-gutter-md rounded-lg bg-surface-container-low/92 border border-outline-variant flex flex-col gap-gutter-xs">
             <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No Weak Downgrade</h2>
             <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-              If an endpoint hits rate limits, KRONOS fails over strictly across S-tier peers—never silently dropping to a weaker model.
+              If an endpoint hits rate limits, nixagi fails over strictly across  peers—never silently dropping to a weaker model.
             </p>
           </section>
         </aside>
@@ -468,7 +465,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       function spawnMeteor() {
         const fromTop = Math.random() < 0.65, speed = Math.random() * 9 + 11, angle = Math.random() * 0.32 + 0.38;
-        meteors.push({ x: fromTop ? Math.random() * w * 0.9 : -40, y: fromTop ? -40 : Math.random() * h * 0.5, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, len: Math.random() * 110 + 80, life: 1, decay: Math.random() * 0.012 + 0.011 });
+        meteors.push({ x: fromTop ? Math.random() * w * 0.9 : -40, y: fromTop ? -40 : Math.random() * h * 0.5, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, len: Math.random() * 1+ 80, life: 1, decay: Math.random() * 0.012 + 0.011 });
       }
       if (!prefersReduced) { spawnMeteor(); setTimeout(spawnMeteor, 650); }
 
