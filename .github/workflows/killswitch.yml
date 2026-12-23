@@ -1,4 +1,4 @@
-name: killswitch
+name: Not built - killswitch
 on:
   workflow_dispatch:
     inputs:
@@ -7,10 +7,14 @@ on:
         required: true
         type: choice
         options: [on, off]
+permissions:
+  contents: read
 jobs:
   killswitch:
     runs-on: ubuntu-latest
     environment: founder-approval
     steps:
       - uses: actions/checkout@v4
-      - run: 'echo killswitch ${{ inputs.action }} >> $GITHUB_STEP_SUMMARY'
+      - run: 'echo killswitch "$ACTION" >> $GITHUB_STEP_SUMMARY'
+        env:
+          ACTION: ${{ inputs.action }}
