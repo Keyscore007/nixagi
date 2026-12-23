@@ -6,7 +6,7 @@ const crypto=require('crypto');
 let intentPrompt;
 try{intentPrompt=require('../src/intent').prompt;}catch(e){intentPrompt=t=>t;}
 const hits=new Map();
-function cors(res){res.setHeader('Access-Control-Allow-Origin','*');
+function cors(res){if(!res||!res.setHeader)return;res.setHeader('Access-Control-Allow-Origin','*');
   res.setHeader('Access-Control-Allow-Methods','POST,OPTIONS');
   res.setHeader('Access-Control-Allow-Headers','content-type,x-founder-key');}
 function keyOk(given){
