@@ -23,3 +23,7 @@ async function recordUse({url,key,fetchFn=fetch,provider='freewill',requests=1}=
   }catch(e){return {ok:false,why:String(e).slice(0,120)};}
 }
 module.exports={usedToday,recordUse};
+class Quota{constructor(limits={}){this.limits={...limits};this.used={};}
+ use(name){const limit=this.limits[name]??Infinity;const used=this.used[name]||0;
+  if(used>=limit)return false;this.used[name]=used+1;return true;}}
+module.exports.Quota=Quota;
