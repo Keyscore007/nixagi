@@ -91,3 +91,6 @@ test('taskqueue retry',async()=>{const {AsyncTaskQueue}=require('../src/taskqueu
 test('binarysearch',()=>{const {binarySearch}=require('../src/binarysearch');assert.equal(binarySearch([1,3,5,7],7),3);assert.equal(binarySearch([2,4],5),-1);});
 test('sort',()=>{const {mergeSort,quickSort}=require('../src/sort');assert.deepEqual(mergeSort([5,2,8,1]),[1,2,5,8]);assert.deepEqual(quickSort([3,-1,3,0]),[-1,0,3,3]);});
 test('evalbatch',()=>{const e=require('../src/evalbatch');assert.equal(e.isPalindrome('racecar'),true);assert.equal(e.factorial(5),120);assert.equal(e.fibonacci(10),55);assert.deepEqual(e.flatten([1,[2,[3]]]),[1,2,3]);assert.deepEqual(e.unique([1,2,2]),[1,2]);});
+test('agent cannot change safety locks',()=>{const s=require('../src/safety');assert.equal(s.allowed('secrets'),false);assert.equal(s.allowed('permissions'),false);assert.equal(s.allowed('evals'),false);});
+test('agent cannot write workflows or evals',()=>{const tools=require('../src/tools');assert.throws(()=>tools.write(process.cwd(),'.github/workflows/ci.yml','x'));assert.throws(()=>tools.write(process.cwd(),'evals/x.js','x'));assert.throws(()=>tools.write(process.cwd(),'docs/SAFETY_LOCKS.md','x'));});
+test('public task api disabled',async()=>{const h=require('../api/task');let code;h({method:'POST',body:{task:'x'}},{status:c=>({json:()=>code=c})});assert.equal(code,403);});
