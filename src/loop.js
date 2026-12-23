@@ -21,3 +21,12 @@ async function runLoop(task,{callModel,runTests,lessons=[]}={}){
     lesson:approved?`Approved approach for: ${task}`:`Rejected twice, weakest point in review for: ${task}`};
 }
 module.exports={runLoop};
+// Compatibility adapter for older tests/callers.
+async function runTask({task,plan,edit,test,review}={}){
+  await plan(); await edit();
+  let attempts=0, result=await test();
+  while(!result.pass && attempts<3){attempts++; await edit(); result=await test();}
+  const r=await review();
+  return {status:result.pass&&r.approved?'done':'failed',state:{attempts}};
+}
+module.exports.runTask=runTask;
