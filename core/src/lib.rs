@@ -25,7 +25,7 @@ pub mod router {
 }
 pub mod tools {
     use std::path::{Path,PathBuf};
-    const PROTECTED:&[&str]=&["docs/SAFETY_LOCKS.md","evals/",".github/workflows/"];
+    const PROTECTED:&[&str]=&["docs/SAFETY_LOCKS.md","src/safety.js","evals/","test/",".github/workflows/","scripts/check-locks.sh"];
     pub fn guard(root:&Path,p:&str)->Result<PathBuf,String>{
         let rel=p.replace('\\',"/");
         if rel.contains(".."){return Err("path escape blocked".into());}
