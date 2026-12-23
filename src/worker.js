@@ -18,7 +18,7 @@ async function callModel(m,job){ console.log('trying',m.provider,m.model);
 }
 (async()=>{const task=process.argv.slice(2).join(' ')||'Say hello from nixagi';
   const r=await new Router({callModel}).run({task,prompt:(/game|html|website|app/i.test(task)?'Return ONLY complete finished playable single HTML file, no markdown, no plan: ':'')+task});
-  console.log(JSON.stringify(r,null,2)); const out=String(r.output||r.result||''); const m=out.match(/<!DOCTYPE html>[\s\S]*<\/html>/i)||out.match(/<html[\s\S]*<\/html>/i); if(m){require('fs').mkdirSync('public/games',{recursive:true});require('fs').writeFileSync('public/games/snake.html',m[0]);console.log('finished file public/games/snake.html',m[0].length)}
+  console.log(JSON.stringify(r,null,2)); const out=String(r.out||r.output||r.result||''); const m=out.match(/<!DOCTYPE html>[\s\S]*<\/html>/i)||out.match(/<html[\s\S]*<\/html>/i); if(m){require('fs').mkdirSync('public/games',{recursive:true});require('fs').writeFileSync('public/games/snake.html',m[0]);console.log('finished file public/games/snake.html',m[0].length)}
   if(process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY){
     try{const res=await fetch(process.env.SUPABASE_URL+'/rest/v1/runs',{method:'POST',headers:{apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+process.env.SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({step:task.slice(0,200),status:'done',log:JSON.stringify(r).slice(0,2000)})});
     console.log('supabase save',res.status);}catch(e){console.log('supabase save failed',e.message)}
