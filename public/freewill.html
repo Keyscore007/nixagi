@@ -576,10 +576,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    let killOn=false;
     function triggerKillSwitch() {
+      killOn=!killOn;
       const status = document.getElementById('claude-status');
-      status.textContent = 'HALTED';
-      status.classList.add('text-error');
+      if(status){status.textContent = killOn ? 'HALTED' : 'Measuring'; status.classList.toggle('text-error', killOn);}
+      alert(killOn ? 'Kill switch ON' : 'Kill switch OFF');
     }
   </script>
 
@@ -591,4 +593,10 @@ document.querySelectorAll('video[src="/logo.mp4"]').forEach(v=>{
  v.addEventListener('ended',()=>{alive=true;v.currentTime=7;v.play().catch(()=>{})});
  v.addEventListener('timeupdate',()=>{if(alive&&v.currentTime>9.5){v.currentTime=7;}});
 });
+</script><script>
+fetch('/api/status').then(r=>r.json()).then(s=>{
+ const cs=document.getElementById('claude-status'); if(cs)cs.textContent=s.level+' '+(s.evalsDone)+'/'+s.evalsTotal;
+ const chip=document.getElementById('active-brain-chip'); if(chip)chip.textContent=s.keys.openrouter?'Nemotron 550B · LIVE':'Brain key not set';
+ const os=document.getElementById('openrouter-status'); if(os)os.textContent=s.keys.openrouter?'MAIN · LIVE':'MAIN · KEY PENDING';
+}).catch(()=>{});
 </script></body></html>
