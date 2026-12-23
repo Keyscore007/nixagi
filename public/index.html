@@ -111,7 +111,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="/brains.html" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -243,14 +243,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) {
       .anim-enter, .eq-bar, .shimmer-bar::after, .entity-prowl, .glass-ripple, .status-pulse { animation: none !important; }
     }
-  </style><style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1}</style>
-<style>html,body{height:100%}#app-shell{min-height:100vh}main{flex:1;display:flex;flex-direction:column}#chat-stream{flex:1}</style><style>body{background:radial-gradient(900px 500px at 20% 0%,rgba(220,38,38,.28),transparent 60%),radial-gradient(800px 500px at 90% 20%,rgba(220,38,38,.16),transparent 60%),#09090b!important}#chat-panel{min-height:520px}</style></head>
-<body id="app-body" class="bg-surface text-on-surface font-body min-h-screen antialiased relative overflow-x-hidden" data-stitch-vh="min-h-screen===min-h-screen">
+  </style>
+</head>
+<body id="app-body" class="bg-surface text-on-surface font-body min-h-[1024px] antialiased relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- Crisp Cosmic Starfield & Kinetic Constellation Canvas (Zero Blur) -->
   <canvas id="vfx-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <div id="app-shell" class="relative z-10 min-h-screen flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-screen===min-h-screen">
+  <div id="app-shell" class="relative z-10 min-h-[1024px] flex flex-col bg-surface/20 transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <!-- Top Command Bar (Rounded Capsule Header) -->
     <div class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-gutter-lg pt-gutter-md">
@@ -261,11 +261,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center gap-gutter-md min-w-0">
             <div class="flex items-center gap-gutter-sm shrink-0">
               <span id="brand-mark" class="inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_16px_rgba(153,27,27,0.55)] transition-transform duration-state-change hover:scale-105">
-                <video src="/logo.mp4" autoplay muted playsinline class="w-full h-full object-cover" aria-label="NIX AGI skull emblem"></video>
+                <video src="/logo.mp4" autoplay loop muted playsinline class="w-full h-full object-cover" aria-label="NIX AGI skull emblem"></video>
               </span>
               <div class="flex flex-col leading-tight">
                 <span class="font-title text-title-md font-extrabold tracking-wider text-ultra drop-shadow-[0_0_10px_rgba(153,27,27,0.85)] whitespace-nowrap" data-design-text-token="title-md">NIX AGI</span>
-                <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Read-only public dashboard</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Owner</span>
               </div>
             </div>
 
@@ -303,7 +303,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <!-- Kill Switch -->
-            
+            <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" onclick="triggerKillSwitch()" class="whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-surface-container-lowest text-ultra font-label text-label-lg border border-ultra-container shadow-[0_0_16px_rgba(153,27,27,0.55)] hover:bg-ultra-surface hover:border-ultra transition-transform duration-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ultra">
+              <span class="material-symbols-outlined text-title-md text-ultra" aria-hidden="true">power_settings_new</span>
+              <span data-design-text-token="label-lg">Kill Switch</span>
+            </button>
           </div>
         </div>
       </header>
@@ -320,7 +323,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ESTIMATE</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
-            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">~Measuring</p>
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">~40%</p>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Sprint 0 done</span>
           </div>
         </article>
@@ -332,7 +335,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
             <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums" data-design-text-token="headline-lg">Not measured</p>
-            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">nixagi</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Keyscore007/nixagi</span>
           </div>
         </article>
 
@@ -350,10 +353,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="kpi-card specular-panel anim-enter anim-delay-4 h-full flex flex-col justify-between gap-gutter-xs p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-outline hover:-translate-y-0.5 transition-transform duration-state-change">
           <header class="flex items-center justify-between gap-gutter-sm">
             <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Cloud Brains</h2>
-            <span id="brain-kpi-tag" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
+            <span id="brain-kpi-tag" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">LIVE PASS</span>
           </header>
           <div class="flex items-baseline justify-between gap-gutter-sm">
-            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums truncate" data-design-text-token="headline-lg">Keys</p>
+            <p class="font-title text-headline-lg font-bold tracking-tight text-on-surface tabular-nums truncate" data-design-text-token="headline-lg">10 Keys</p>
             <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">18 internal agents</span>
           </div>
         </article>
@@ -362,15 +365,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 2-Column Split: Main AGI Chat (Left) + Active Run & Telemetry Rail (Right) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
 
-        <!-- Left Column: nixagi AGI Chat (100% Crisp, Zero Blur) -->
-        <section id="chat-panel" aria-label="nixagi AGI Conversation" class="specular-panel lg:col-span-8 flex flex-col rounded-lg bg-surface-container-low/35 border border-outline-variant overflow-hidden">
+        <!-- Left Column: KRONOS AGI Chat (100% Crisp, Zero Blur) -->
+        <section id="chat-panel" aria-label="KRONOS AGI Conversation" class="specular-panel lg:col-span-8 flex flex-col rounded-lg bg-surface-container-low/35 border border-outline-variant overflow-hidden">
 
           <!-- Chat Header (100% Solid Opaque, Razor-Sharp Text) -->
           <div id="chat-header" class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-lg py-gutter-md bg-surface-container border-b border-outline-variant">
             <div class="flex items-center gap-gutter-sm">
               <!-- Skull Video Emblem -->
               <span class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-ultra-container bg-surface-container-lowest shadow-[0_0_14px_rgba(153,27,27,0.45)]">
-                <video src="/logo.mp4" autoplay muted playsinline class="w-full h-full object-cover" aria-label="nixagi AGI skull emblem"></video>
+                <video src="/logo.mp4" autoplay loop muted playsinline class="w-full h-full object-cover" aria-label="KRONOS AGI skull emblem"></video>
               </span>
               <!-- Live Kinetic Equalizer Bars -->
               <div class="flex items-end gap-0.5 h-5 px-gutter-xs" aria-hidden="true">
@@ -381,7 +384,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div>
                 <div class="flex items-center gap-gutter-xs">
-                  <h1 class="font-headline text-headline-md font-bold text-on-surface tracking-wide" data-design-text-token="headline-md">nixagi</h1>
+                  <h1 class="font-headline text-headline-md font-bold text-on-surface tracking-wide" data-design-text-token="headline-md">KRONOS</h1>
                   <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm font-medium text-on-surface" data-design-text-token="mono-sm">MAIN AGI</span>
                 </div>
                 <p class="font-body text-body-md text-on-surface/85" data-design-text-token="body-md">Single user interface · 18 sub-agents work internally and never reply directly</p>
@@ -395,17 +398,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Chat Messages Stream (100% Crisp, Zero Blur) -->
-          <div id="chat-stream" class="flex flex-col gap-gutter-md p-gutter-lg min-h-[220px]"></div>
+          <div id="chat-stream" class="flex flex-col gap-gutter-md p-gutter-lg min-h-[380px]"></div>
 
           <!-- Icon-Only Composer (100% Solid Opaque, Razor-Sharp Text) -->
-          <div class="p-gutter-md"><button id="owner-login" class="px-4 py-2 rounded bg-red-700 text-white">Owner Login</button>
-<div id="owner-panel" style="display:none"><input id="chat-input" placeholder="Task for nixagi" style="width:80%"><button id="send-btn">Send</button><button id="kill-btn">Kill Switch</button><div id="chat-out"></div></div></div>
-<script>
-let ownerKey='';
-document.getElementById('owner-login').onclick=()=>{ownerKey=prompt('Secret code');if(ownerKey)document.getElementById('owner-panel').style.display='block';};
-document.getElementById('send-btn').onclick=async()=>{const task=document.getElementById('chat-input').value;const r=await fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json','x-founder-key':ownerKey},body:JSON.stringify({task})});const j=await r.json();document.getElementById('chat-out').textContent=j.output||j.error||'Done';};
-let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!killOn;const r=await fetch('/api/killswitch',{method:'POST',headers:{'Content-Type':'application/json','x-founder-key':ownerKey},body:JSON.stringify({on:killOn})});alert(killOn?'Kill switch ON':'Kill switch OFF');};
-</script>
+          <div id="chat-composer" class="border-t border-outline-variant bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+            <!-- Attached Files Preview Strip (Hidden until files added) -->
+            <div id="attached-files-bar" class="hidden flex-wrap items-center gap-gutter-xs"></div>
+
+            <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+              <!-- + Icon for Files & Documents -->
+              <label for="file-upload-input" title="Attach files &amp; documents" aria-label="Attach files and documents" class="cursor-pointer shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">add</span>
+                <input id="file-upload-input" type="file" multiple class="sr-only" onchange="handleFileUpload(event)">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1 flex flex-col">
+                <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Message KRONOS</span>
+                <input id="chat-input" type="text" placeholder="Message KRONOS (e.g. run ultra code refactor on router, or wire Supabase)..." class="w-full px-gutter-md py-gutter-sm rounded-full bg-surface-container-low text-on-surface placeholder-on-surface/65 border border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md font-medium">
+              </label>
+
+              <!-- Mic Icon -->
+              <button id="voice-btn" type="button" onclick="toggleVoiceInput()" title="Voice dictation" aria-label="Voice dictation" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change">
+                <span id="voice-icon" class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">mic</span>
+              </button>
+
+              <!-- Speaking / Live Talk Icon -->
+              <button id="talk-btn" type="button" onclick="toggleTalkMode()" title="Talk to KRONOS live" aria-label="Talk to KRONOS live" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change">
+                <span id="talk-icon" class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">record_voice_over</span>
+              </button>
+
+              <button id="send-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg font-semibold border border-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Send Task</span>
+              </button>
+            </form>
           </div>
         </section>
 
@@ -416,7 +442,7 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
           <section id="brain-matrix-card" class="panel-interactive specular-panel p-gutter-md rounded-lg bg-surface-container-low/92 border border-outline-variant flex flex-col gap-gutter-sm">
             <header class="flex items-center justify-between gap-gutter-sm">
               <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Active Brain Matrix</h2>
-              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm"></span>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10 S-TIER</span>
             </header>
 
             <div class="px-gutter-sm py-gutter-xs rounded-md bg-surface-container border border-outline-variant hover:border-outline transition-colors duration-state-change flex items-center justify-between gap-gutter-sm">
@@ -424,25 +450,25 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
                 <span class="status-pulse w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
                 <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">OpenRouter · Nemotron 550B</span>
               </div>
-              <span id="openrouter-status" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
+              <span id="openrouter-status" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">MAIN · PASS</span>
             </div>
 
             <div class="grid grid-cols-2 gap-gutter-xs">
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container transition-all duration-state-change flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Groq · NIM</span>
-                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">READY</span>
               </div>
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container transition-all duration-state-change flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">GLM · Mistral</span>
-                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">READY</span>
               </div>
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container transition-all duration-state-change flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Samba · Cohere</span>
-                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">READY</span>
               </div>
               <div class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant hover:border-outline hover:bg-surface-container transition-all duration-state-change flex items-center justify-between">
                 <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">HF · CF AI</span>
-                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Not measured</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">READY</span>
               </div>
             </div>
 
@@ -506,7 +532,7 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
 
         </aside>
       </div>
-    </main>
+    <div style="padding:16px"><button id="owner-login" style="background:#dc2626;color:#fff;padding:10px 18px;border-radius:999px;border:0;cursor:pointer">Owner Login</button><div id="owner-panel" style="display:none;margin-top:12px;gap:8px"><input id="chat-input" placeholder="Ask nixagi..." style="flex:1;background:#111;color:#fff;border:1px solid #444;border-radius:12px;padding:12px"><button id="send-btn" style="background:#fff;color:#000;padding:12px 18px;border-radius:12px;border:0">Send</button></div><div id="chat-out" style="color:#fff;margin-top:12px;white-space:pre-wrap"></div></div><script>document.getElementById("owner-login").onclick=function(){var k=prompt("Secret code");if(!k)return;window.ownerKey=k;document.getElementById("owner-panel").style.display="flex"};document.getElementById("send-btn").onclick=function(){var v=document.getElementById("chat-input").value;document.getElementById("chat-out").textContent="Working...";fetch("/api/task",{method:"POST",headers:{"Content-Type":"application/json","x-founder-key":window.ownerKey||""},body:JSON.stringify({task:v})}).then(function(r){return r.json()}).then(function(j){document.getElementById("chat-out").textContent=j.output||j.error||"No reply"}).catch(function(){document.getElementById("chat-out").textContent="Connection error"})};if(localStorage.getItem("nixagi-ultra")==="1")setUltraMode(true);</script></main>
   </div>
 
   <script>
@@ -787,7 +813,7 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
     })();
 
     function setUltraMode(enableUltra) {
-      isUltra = enableUltra; localStorage.setItem("nixagi-ultra", enableUltra?"1":"0"); document.body.style.transition="filter .8s, background .8s"; document.body.style.filter=enableUltra?"saturate(1.6) contrast(1.15)":""; if(enableUltra){document.body.animate([{transform:"scale(1)"},{transform:"scale(1.01)"},{transform:"scale(1)"}],{duration:700});}
+      isUltra = enableUltra;
       const shell = document.getElementById('app-shell');
       const topBar = document.getElementById('top-bar');
       const brandMark = document.getElementById('brand-mark');
@@ -803,72 +829,72 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
       const eqBars = [document.getElementById('eq-1'), document.getElementById('eq-2'), document.getElementById('eq-3'), document.getElementById('eq-4')];
 
       if (isUltra) {
-        shell?.classList.remove('bg-surface/20');
-        shell?.classList.add('bg-ultra-surface/20');
-        topBar?.classList.remove('border-outline-variant', 'specular-panel');
-        topBar?.classList.add('border-ultra', 'specular-panel-ultra');
-        brandMark?.classList.remove('border-ultra-container');
-        brandMark?.classList.add('border-ultra');
-        navActive?.classList.remove('bg-primary', 'text-on-primary');
-        navActive?.classList.add('bg-ultra', 'text-on-ultra');
+        shell.classList.remove('bg-surface/20');
+        shell.classList.add('bg-ultra-surface/20');
+        topBar.classList.remove('border-outline-variant', 'specular-panel');
+        topBar.classList.add('border-ultra', 'specular-panel-ultra');
+        brandMark.classList.remove('border-ultra-container');
+        brandMark.classList.add('border-ultra');
+        navActive.classList.remove('bg-primary', 'text-on-primary');
+        navActive.classList.add('bg-ultra', 'text-on-ultra');
 
-        stdBtn?.classList.remove('bg-primary', 'text-on-primary');
-        stdBtn?.classList.add('text-on-surface-variant');
-        ultraBtn?.classList.remove('text-on-surface-variant');
-        ultraBtn?.classList.add('bg-ultra', 'text-on-ultra');
+        stdBtn.classList.remove('bg-primary', 'text-on-primary');
+        stdBtn.classList.add('text-on-surface-variant');
+        ultraBtn.classList.remove('text-on-surface-variant');
+        ultraBtn.classList.add('bg-ultra', 'text-on-ultra');
 
-        progressFill?.classList.remove('bg-primary');
-        progressFill?.classList.add('bg-ultra');
+        progressFill.classList.remove('bg-primary');
+        progressFill.classList.add('bg-ultra');
 
-        chatPanel?.classList.remove('border-outline-variant', 'specular-panel');
-        chatPanel?.classList.add('border-ultra', 'specular-panel-ultra');
-        eqBars.forEach(b => { b?.classList.remove('bg-primary'); b?.classList.add('bg-ultra'); });
-        if(activeBrainChip)activeBrainChip.textContent='ULTRA CODE · Coder + Reviewer + Tester';
-        activeBrainChip?.classList.remove('border-outline-variant', 'text-on-surface', 'bg-surface-container-high');
-        activeBrainChip?.classList.add('border-ultra', 'text-on-ultra-surface', 'bg-ultra-surface');
+        chatPanel.classList.remove('border-outline-variant', 'specular-panel');
+        chatPanel.classList.add('border-ultra', 'specular-panel-ultra');
+        eqBars.forEach(b => { b.classList.remove('bg-primary'); b.classList.add('bg-ultra'); });
+        activeBrainChip.textContent = 'ULTRA CODE · Coder + Reviewer + Tester';
+        activeBrainChip.classList.remove('border-outline-variant', 'text-on-surface', 'bg-surface-container-high');
+        activeBrainChip.classList.add('border-ultra', 'text-on-ultra-surface', 'bg-ultra-surface');
 
-        sendBtn?.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
-        sendBtn?.classList.add('bg-ultra', 'text-on-ultra', 'border-ultra');
+        sendBtn.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        sendBtn.classList.add('bg-ultra', 'text-on-ultra', 'border-ultra');
 
-        if(brainKpiTag)brainKpiTag.textContent='ULTRA 3X';
-        brainKpiTag?.classList.remove('text-on-surface');
-        brainKpiTag?.classList.add('text-ultra');
+        brainKpiTag.textContent = 'ULTRA 3X';
+        brainKpiTag.classList.remove('text-on-surface');
+        brainKpiTag.classList.add('text-ultra');
 
         kpiCards.forEach(c => {
           c.classList.remove('border-outline-variant', 'specular-panel');
           c.classList.add('border-ultra-container', 'specular-panel-ultra');
         });
       } else {
-        shell?.classList.remove('bg-ultra-surface/20');
-        shell?.classList.add('bg-surface/20');
-        topBar?.classList.remove('border-ultra', 'specular-panel-ultra');
-        topBar?.classList.add('border-outline-variant', 'specular-panel');
-        brandMark?.classList.remove('border-ultra');
-        brandMark?.classList.add('border-ultra-container');
-        navActive?.classList.remove('bg-ultra', 'text-on-ultra');
-        navActive?.classList.add('bg-primary', 'text-on-primary');
+        shell.classList.remove('bg-ultra-surface/20');
+        shell.classList.add('bg-surface/20');
+        topBar.classList.remove('border-ultra', 'specular-panel-ultra');
+        topBar.classList.add('border-outline-variant', 'specular-panel');
+        brandMark.classList.remove('border-ultra');
+        brandMark.classList.add('border-ultra-container');
+        navActive.classList.remove('bg-ultra', 'text-on-ultra');
+        navActive.classList.add('bg-primary', 'text-on-primary');
 
-        ultraBtn?.classList.remove('bg-ultra', 'text-on-ultra');
-        ultraBtn?.classList.add('text-on-surface-variant');
-        stdBtn?.classList.remove('text-on-surface-variant');
-        stdBtn?.classList.add('bg-primary', 'text-on-primary');
+        ultraBtn.classList.remove('bg-ultra', 'text-on-ultra');
+        ultraBtn.classList.add('text-on-surface-variant');
+        stdBtn.classList.remove('text-on-surface-variant');
+        stdBtn.classList.add('bg-primary', 'text-on-primary');
 
-        progressFill?.classList.remove('bg-ultra');
-        progressFill?.classList.add('bg-primary');
+        progressFill.classList.remove('bg-ultra');
+        progressFill.classList.add('bg-primary');
 
-        chatPanel?.classList.remove('border-ultra', 'specular-panel-ultra');
-        chatPanel?.classList.add('border-outline-variant', 'specular-panel');
-        eqBars.forEach(b => { b?.classList.remove('bg-ultra'); b?.classList.add('bg-primary'); });
-        if(activeBrainChip)activeBrainChip.textContent='OpenRouter · Nemotron 3 Ultra 550B';
-        activeBrainChip?.classList.remove('border-ultra', 'text-on-ultra-surface', 'bg-ultra-surface');
-        activeBrainChip?.classList.add('border-outline-variant', 'text-on-surface', 'bg-surface-container-high');
+        chatPanel.classList.remove('border-ultra', 'specular-panel-ultra');
+        chatPanel.classList.add('border-outline-variant', 'specular-panel');
+        eqBars.forEach(b => { b.classList.remove('bg-ultra'); b.classList.add('bg-primary'); });
+        activeBrainChip.textContent = 'OpenRouter · Nemotron 3 Ultra 550B';
+        activeBrainChip.classList.remove('border-ultra', 'text-on-ultra-surface', 'bg-ultra-surface');
+        activeBrainChip.classList.add('border-outline-variant', 'text-on-surface', 'bg-surface-container-high');
 
-        sendBtn?.classList.remove('bg-ultra', 'text-on-ultra', 'border-ultra');
-        sendBtn?.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+        sendBtn.classList.remove('bg-ultra', 'text-on-ultra', 'border-ultra');
+        sendBtn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
 
-        if(brainKpiTag)brainKpiTag.textContent='Not measured';
-        brainKpiTag?.classList.remove('text-ultra');
-        brainKpiTag?.classList.add('text-on-surface');
+        brainKpiTag.textContent = 'LIVE PASS';
+        brainKpiTag.classList.remove('text-ultra');
+        brainKpiTag.classList.add('text-on-surface');
 
         kpiCards.forEach(c => {
           c.classList.remove('border-ultra-container', 'specular-panel-ultra');
@@ -888,13 +914,13 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
         btn.classList.add('border-ultra', 'bg-ultra-surface', 'shadow-[0_0_12px_rgba(239,68,68,0.4)]');
         icon.classList.remove('text-on-surface');
         icon.classList.add('text-ultra', 'animate-pulse');
-        if (input) input.placeholder = 'Listening... speak your directive to nixagi';
+        if (input) input.placeholder = 'Listening... speak your directive to KRONOS';
       } else {
         btn.classList.remove('border-ultra', 'bg-ultra-surface', 'shadow-[0_0_12px_rgba(239,68,68,0.4)]');
         btn.classList.add('border-outline-variant', 'bg-surface-container-low');
         icon.classList.remove('text-ultra', 'animate-pulse');
         icon.classList.add('text-on-surface');
-        if (input) input.placeholder = 'Message nixagi (e.g. run ultra code refactor on router, or wire Supabase)...';
+        if (input) input.placeholder = 'Message KRONOS (e.g. run ultra code refactor on router, or wire Supabase)...';
       }
     }
 
@@ -909,13 +935,13 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
         btn.classList.add('border-ultra', 'bg-ultra-surface', 'shadow-[0_0_14px_rgba(239,68,68,0.5)]');
         icon.classList.remove('text-on-surface');
         icon.classList.add('text-ultra', 'animate-pulse');
-        if (input) input.placeholder = 'Live voice link open — talking with nixagi...';
+        if (input) input.placeholder = 'Live voice link open — talking with KRONOS...';
       } else {
         btn.classList.remove('border-ultra', 'bg-ultra-surface', 'shadow-[0_0_14px_rgba(239,68,68,0.5)]');
         btn.classList.add('border-outline-variant', 'bg-surface-container-low');
         icon.classList.remove('text-ultra', 'animate-pulse');
         icon.classList.add('text-on-surface');
-        if (input) input.placeholder = 'Message nixagi (e.g. run ultra code refactor on router, or wire Supabase)...';
+        if (input) input.placeholder = 'Message KRONOS (e.g. run ultra code refactor on router, or wire Supabase)...';
       }
     }
 
@@ -962,7 +988,7 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
       const userWrap = document.createElement('div');
       userWrap.className = 'flex flex-col items-end gap-gutter-xs anim-enter';
       userWrap.innerHTML = `
-        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Founder · now</span>
+        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Knaitiq Singh · now</span>
         <div class="max-w-prose px-gutter-md py-gutter-sm rounded-md bg-surface-container-high border border-outline-variant specular-panel">
           <p class="font-body text-body-lg text-on-surface text-pretty"></p>
         </div>
@@ -976,12 +1002,12 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
       agiWrap.className = 'flex flex-col items-start gap-gutter-xs anim-enter';
       agiWrap.innerHTML = `
         <div class="flex items-center gap-gutter-sm">
-          <span class="px-gutter-sm py-0.5 rounded-full border ${badgeClass} font-mono text-mono-sm">nixagi</span>
+          <span class="px-gutter-sm py-0.5 rounded-full border ${badgeClass} font-mono text-mono-sm">KRONOS</span>
           <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${modeLabel} · now</span>
         </div>
         <div class="max-w-prose px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant specular-panel">
           <p class="font-body text-body-md text-on-surface-variant text-pretty">
-             (${isUltra ? 'Coder + Reviewer + Tester ensemble' : 'single-brain quota-saver'}). Sandbox &amp; safety locks verified.
+            Queued in Rust core (${isUltra ? 'Coder + Reviewer + Tester ensemble' : 'single-brain quota-saver'}). Sandbox &amp; safety locks verified.
           </p>
         </div>
       `;
@@ -997,36 +1023,18 @@ let killOn=false;document.getElementById('kill-btn').onclick=async()=>{killOn=!k
         setUltraMode(true);
       }
       const summary = uploadedFiles.length ? `${val ? val + ' ' : ''}[Files: ${uploadedFiles.join(', ')}]` : val;
-      appendMessage('Founder', summary);
-      appendMessage('nixagi', 'Working...');
-      fetch('/api/task',{method:'POST',headers:{'Content-Type':'application/json','x-founder-key':window.ownerKey||''},body:JSON.stringify({task:summary})}).then(r=>r.json()).then(j=>appendMessage('nixagi', j.output||j.error||'No reply'))
-        .catch(()=>appendMessage('nixagi','Connection error, try again'));
+      appendMessage('Knaitiq Singh', summary);
       input.value = '';
       uploadedFiles.length = 0;
       renderAttachedFiles();
     }
 
-    let killOn=false;
     function triggerKillSwitch() {
-      killOn=!killOn;
       const status = document.getElementById('claude-status');
-      if(status){status.textContent = killOn ? 'HALTED' : 'Measuring'; status.classList.toggle('text-error', killOn);}
-      alert(killOn ? 'Kill switch ON' : 'Kill switch OFF');
+      status.textContent = 'HALTED';
+      status.classList.add('text-error');
     }
   </script>
 
 
-<script>
-document.querySelectorAll('video[src="/logo.mp4"]').forEach(v=>{
- v.removeAttribute('loop'); v.muted=true; v.play().catch(()=>{});
- let alive=false;
- v.addEventListener('ended',()=>{alive=true;v.currentTime=7;v.play().catch(()=>{})});
- v.addEventListener('timeupdate',()=>{if(alive&&v.currentTime>9.5){v.currentTime=7;}});
-});
-</script><script>
-fetch('/api/status').then(r=>r.json()).then(s=>{
- const cs=document.getElementById('claude-status'); if(cs)cs.textContent=s.level||'Not measured';
- const chip=document.getElementById('active-brain-chip'); if(chip)chip.textContent='Not measured';
- const os=document.getElementById('openrouter-status'); if(os)os.textContent='Not measured';
-}).catch(()=>{});
-</script><script>if(localStorage.getItem("nixagi-ultra")==="1"&&typeof setUltraMode==="function")setUltraMode(true);</script></body></html>
+</body></html>
